@@ -6,7 +6,7 @@ source_post: /posts/agent-instruction-claude-md/
 idea: instruction 不用一次寫完美：先陽春版開跑、看它出包、每次出包補一條規則；草稿也可以叫 AI 幫你擬
 topic: AI Agent
 tags: [AI Agent, CLAUDE.md, Agent Instruction]
-status: draft
+status: approved
 threads_url:
 ---
 

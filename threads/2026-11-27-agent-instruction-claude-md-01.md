@@ -6,7 +6,7 @@ source_post: /posts/agent-instruction-claude-md/
 idea: 股票 agent 從白目實習生變靠譜同事，沒換模型，只把 instruction 從一句空話改成具體條件
 topic: AI Agent
 tags: [AI Agent, CLAUDE.md, Agent Instruction]
-status: draft
+status: approved
 threads_url:
 ---
 

@@ -6,7 +6,7 @@ source_post: /posts/agent-instruction-claude-md/
 idea: CLAUDE.md vs AGENTS.md 怎麼選，加上全域與專案兩層指令怎麼分
 topic: claude code
 tags: [Claude Code, CLAUDE.md, AGENTS.md]
-status: draft
+status: approved
 threads_url:
 ---
 

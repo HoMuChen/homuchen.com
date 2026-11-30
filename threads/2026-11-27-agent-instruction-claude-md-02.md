@@ -6,7 +6,7 @@ source_post: /posts/agent-instruction-claude-md/
 idea: 一份好 agent instruction 的五塊骨架：角色、能力、邊界、輸出格式、範例；最常漏的是邊界和範例
 topic: claude code
 tags: [Claude Code, CLAUDE.md, AI Agent]
-status: draft
+status: approved
 threads_url:
 ---
 
