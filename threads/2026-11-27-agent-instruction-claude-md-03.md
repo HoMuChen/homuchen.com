@@ -6,8 +6,9 @@ source_post: /posts/agent-instruction-claude-md/
 idea: 檢查 instruction 的小技巧：看到「好好」「適當」「重要的」這種形容詞，就換成可以判斷的條件
 topic: AI Agent
 tags: [AI Agent, Agent Instruction, Prompt]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DgbXI-2mcaO
+published_at: 2026-12-02T09:21:08+08:00
 ---
 
 檢查 agent 指令有一招超好用：
