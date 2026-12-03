@@ -138,7 +138,7 @@ Ahrefs 對小字估計不準（`claude 股票 skill` 的 GSC 曝光曾高於 Ahr
 |------|------|------|---------|---------|
 | pm 新人引導 | 系統改動 | 已上線（2026-12-01，1a4feee） | `../pm.homuchen.com/packages/core/src/getting-started.ts` | — |
 | MCP server 教學 | 部落格 | 已發布（2026-12-03，不寄電子報；從 ai-project-management-system、mcp-tools-skills、claude-code-ai-assistant-one-day 補連結） | `posts/2026-12-03-mcp-server-tutorial-for-your-own-system.md` | https://homuchen.com/posts/mcp-server-tutorial-for-your-own-system/ |
-| Threads（拆 idea） | Threads | 待撰寫 | — | — |
+| Threads（拆 idea，4 則單則） | Threads | 已核准（approved，排程發布中：01 前後對照、02 學習成本觀點、03 引導寫錯、04 工具照人切；連結在 01 補充與 04 回覆） | `threads/2026-12-03-mcp-server-tutorial-for-your-own-system-0{1..4}.md` | — |
 
 **交叉引用**：本篇 ↔ mcp-tools-skills、ai-project-management-system、claude-code-ai-assistant-one-day、what-is-ai-agent-skill；導向 `/ai-custom-system/`
 
