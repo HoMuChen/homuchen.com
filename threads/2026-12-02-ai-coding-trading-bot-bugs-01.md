@@ -6,8 +6,9 @@ source_post: /posts/ai-coding-trading-bot-bugs/
 idea: AI 寫的下單程式只檢查保證金夠不夠，設定檔裡的槓桿上限根本沒被讀，會一路買到約 7 倍
 topic: 台股
 tags: [台股, Claude Code, 自動交易]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/Dgewz2RGbEX
+published_at: 2026-12-03T17:03:18+08:00
 ---
 
 設定檔裡明明有「槓桿上限」這個欄位，
