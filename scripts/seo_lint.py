@@ -48,7 +48,7 @@ LEGACY_BEFORE = "2025-01-01"
 STATIC_ROUTES = [r"^/$", r"^/services/$", r"^/courses/$", r"^/posts/$",
                  r"^/tag/[^/]+/$", r"^/author/[^/]+/$"]
 # 在 Ghost 後台建的獨立頁面（不在 repo 裡）；新增頁面時補在這裡
-KNOWN_PAGES = {"/ai-automation-workflow/"}
+KNOWN_PAGES = {"/ai-automation-workflow/", "/ai-custom-system/"}
 
 LINK_RE = re.compile(
     r"""(?:\]\(|href=["'])(?:https?://(?:www\.)?homuchen\.com)?(/[^)\s"'#?]*)""")
