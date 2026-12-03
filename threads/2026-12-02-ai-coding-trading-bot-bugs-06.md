@@ -6,7 +6,7 @@ source_post: /posts/ai-coding-trading-bot-bugs/
 idea: 整理用 AI 寫交易程式修過的 7 個 bug，共通點是沒有一個報錯，全是錯的假設；附上分類清單
 topic: AI觀察
 tags: [AI觀察, AI 寫程式, Vibe Coding]
-status: draft
+status: approved
 threads_url:
 ---
 
