@@ -120,7 +120,7 @@ Skill 有兩個很迷人的特點：
 
 - **服務已經有現成的 MCP server，或你想做能分享、跨工具的標準連接** → 走 MCP，插上就用，省事又乾淨。
 - **沒有現成 MCP、你想快速搞定、或只是自己用** → 直接叫 AI 幫你寫支 script 打 API，像我的股票 agent 那樣。對個人自架來說，這條路常常更快。
-- **真的沒有現成、又是長期重度使用、還想標準化** → 才值得花工自己寫一個 MCP server。
+- **真的沒有現成、又是長期重度使用、還想標準化** → 才值得花工自己寫一個 MCP server。要怎麼寫，可以看 [**MCP Server 教學：幫自己的系統做一個，新人跟 AI 講話就會用**](/posts/mcp-server-tutorial-for-your-own-system/)。
 
 > 一個簡單的心法：**先問「它知道怎麼做嗎」（skill），再問「它接得到嗎」（tool）；而接得到這件事，先找現成 MCP，沒有就寫 script。** 別一開始就糾結「我是不是該寫個 MCP」——那通常是最後才需要操心的事。
 
@@ -180,6 +180,7 @@ Skill 有兩個很迷人的特點：
 * [**AI Agent 的記憶與檔案系統：memory、檔案記錄、漸進式揭露**](/posts/ai-agent-memory-file-system/) — 系列 #3，skill 的漸進式揭露就是這套
 * [**Skill 是什麼？讓 AI Agent 從通才變專家**](/posts/what-is-ai-agent-skill/) — 不碰 CLI 的 skill 入門講解
 * [**用 Claude Code 打造台股 AI Agent：盤中盯盤、訊號到就發 Telegram**](/posts/claude-code-stock-agent-monitor-alert/) — 本篇 script + skill 範例的完整案例
+* [**MCP Server 教學：幫自己的系統做一個，新人跟 AI 講話就會用**](/posts/mcp-server-tutorial-for-your-own-system/) — 真的要自己寫 MCP server 時的實作教學
 
 ---
 

@@ -257,6 +257,7 @@ LINE 的 [Messaging API](https://developers.line.biz/en/docs/messaging-api/recei
 * [**MCP / Tools / Skills：AI Agent 的三種能力擴充**](/posts/mcp-tools-skills/)
 * [**用 Telegram / LINE 遙控你的 AI Agent、收任務通知**](/posts/ai-agent-channels-telegram-line/)
 * [**我叫 AI Agent 一個早上做出淨資產儀表板**](/posts/claude-code-net-worth-dashboard/)
+* [**MCP Server 教學：幫自己的系統做一個，新人跟 AI 講話就會用**](/posts/mcp-server-tutorial-for-your-own-system/)
 
 ---
 

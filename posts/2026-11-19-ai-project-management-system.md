@@ -162,6 +162,8 @@ AI 會先讀需求，把不清楚的地方問我，再用表格給我看它打�
 
 如果你看過我之前寫的 [**MCP / Tools / Skills：AI Agent 的三種能力擴充**](/posts/mcp-tools-skills/)，這就是一個 MCP 的實際例子：**系統把專案管理的能力包成工具，AI 負責聽懂我在說什麼、決定要用哪個工具。**
 
+想幫自己的系統也做一個 MCP server 的話，我把做法和這個系統的設計整理成了 [**MCP Server 教學：幫自己的系統做一個，新人跟 AI 講話就會用**](/posts/mcp-server-tutorial-for-your-own-system/)。
+
 接法也很簡單。在 claude.ai 或 ChatGPT 的自訂連接器貼上網址 `https://pm.homuchen.com/mcp`，登入、按允許就好。用 Claude Code 的話，一行指令：
 
 ```sh
@@ -279,6 +281,7 @@ SPI（Schedule Performance Index，進度績效指標）= 實際完成的進度 
 * [**MCP / Tools / Skills：AI Agent 的三種能力擴充 — 自架 AI Agent 實戰（四）**](/posts/mcp-tools-skills/)
 * [**五月才過七天，我快有 500 個 commits——這不是工具用更快，是 AI 在替我幹活**](/posts/ai-labor-not-tool-500-commits/)
 * [**用 Telegram / LINE 遙控你的 AI Agent、收任務通知 — 自架 AI Agent 實戰（五）**](/posts/ai-agent-channels-telegram-line/)
+* [**MCP Server 教學：幫自己的系統做一個，新人跟 AI 講話就會用**](/posts/mcp-server-tutorial-for-your-own-system/)
 
 ---
 
