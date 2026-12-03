@@ -5,8 +5,9 @@ source: standalone
 idea: 維持率跌破 145 後第 8 天加權已反彈 14.5%，過去 5 次同一時點都在 −3.5% 到 +0.6%；之後結局分兩種，這次槓桿和外資都沒回來
 topic: 台股
 tags: [台股, 融資, 籌碼]
-status: draft
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DgeGpIkGSsc
+published_at: 2026-12-03T10:54:51+08:00
 image: https://storage.googleapis.com/homuchen.com/images/margin-tier2-rebound-2026-12-02.jpg
 ---
 
