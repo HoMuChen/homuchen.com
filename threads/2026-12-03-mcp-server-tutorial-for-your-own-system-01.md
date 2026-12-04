@@ -6,8 +6,9 @@ source_post: /posts/mcp-server-tutorial-for-your-own-system/
 idea: 用口語回報進度測 AI：改版前 3 次都直接寫入系統，改版後 3 次都先列出來等同意；模型沒換，換的是系統給 AI 的說明
 topic: claude code
 tags: [Claude Code, MCP, AI Agent]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DghdHKomZeL
+published_at: 2026-12-04T18:09:01+08:00
 ---
 
 跟 AI 說「首頁做好了」，
