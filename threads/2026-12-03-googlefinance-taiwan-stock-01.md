@@ -6,8 +6,9 @@ source_post: /posts/googlefinance-taiwan-stock/
 idea: GOOGLEFINANCE 代號沒加 TPE:，"2330" 會抓到一檔港股（China Uptown Group，HKD，0.2）而且不會報錯
 topic: 台股
 tags: [Google Sheet, 台股, GOOGLEFINANCE]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DggguvPGVl-
+published_at: 2026-12-04T09:21:10+08:00
 ---
 
 在 Google Sheet 只寫 "2330"，
