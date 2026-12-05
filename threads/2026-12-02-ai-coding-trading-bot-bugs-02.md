@@ -6,8 +6,9 @@ source_post: /posts/ai-coding-trading-bot-bugs/
 idea: 撤單判斷因為券商回傳 "OrderStatus.Cancelled" 而失效，是靠上線前掛一張不會成交的真實限價單才抓到
 topic: claude code
 tags: [Claude Code, 自動交易, AI 寫程式]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DgjFw3RmQOp
+published_at: 2026-12-05T09:23:40+08:00
 ---
 
 "OrderStatus.Cancelled" vs "Cancelled"
