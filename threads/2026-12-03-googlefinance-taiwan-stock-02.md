@@ -6,8 +6,9 @@ source_post: /posts/googlefinance-taiwan-stock/
 idea: GOOGLEFINANCE 抓不到上櫃股：TPE:、TPEX:、TWO: 三種前綴實測都是 #N/A；一兩檔可以用 IMPORTXML 抓 Yahoo
 topic: Google Sheet
 tags: [Google Sheet, 台股, GOOGLEFINANCE]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/Dgj62yZGaSU
+published_at: 2026-12-05T17:07:20+08:00
 ---
 
 網路上很多文章說，上櫃股用 TPEX: 就抓得到。
