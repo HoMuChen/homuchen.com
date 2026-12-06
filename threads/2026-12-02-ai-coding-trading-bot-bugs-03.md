@@ -6,8 +6,9 @@ source_post: /posts/ai-coding-trading-bot-bugs/
 idea: 把門檻設成 0 想關掉功能，程式卻把 0 當門檻、條件永遠成立；設定值要講清楚「關閉」怎麼表達
 topic: Vibe Coding
 tags: [Vibe Coding, AI 寫程式, Claude Code]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DgmlJKYmXpR
+published_at: 2026-12-06T17:55:09+08:00
 ---
 
 把門檻設成 0，想說這樣就關掉了吧？
