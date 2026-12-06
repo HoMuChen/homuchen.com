@@ -6,8 +6,9 @@ source_post: /posts/mcp-server-tutorial-for-your-own-system/
 idea: 學習成本沒有消失，是從新人身上搬到系統裡：以前教會每個新人，現在把 AI 教會一次
 topic: AI Agent
 tags: [MCP, AI Agent, 團隊協作]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/Dgls8_njFWB
+published_at: 2026-12-06T09:44:08+08:00
 ---
 
 每來一個新人，就要再教一次：
