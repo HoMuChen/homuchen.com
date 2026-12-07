@@ -1,0 +1,7 @@
+20c20
+< 那到底是誰提供這些links及switches給我們的裝置去連接上呢？就是網際網路服務供應商，Internet Service Provider，ISP．
+---
+> 那到底是誰提供這些links及switches給我們的裝置去連接上呢？就是網際網路服務供應商，Internet Service Provider，ISP．（網路除了這種實體上的組成，在軟體協議上也是分層設計的，可以參考[網路的架構，Layered Architecture](/posts/networking-layered-architecture/)．）
+35a36,37
+> 
+> 了解了網路是怎麼連起來之後，下一步可以看看資料如何在分層架構中傳遞：[網路的架構，Layered Architecture](/posts/networking-layered-architecture/)，以及應用程式之間如何溝通：[Application Layer Overview，什麼是Socket?](/posts/networking-application-layer-overview-what-is-socket/)．

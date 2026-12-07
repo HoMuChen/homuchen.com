@@ -119,6 +119,7 @@ def main():
     runs = sys.argv[1:] or sorted(os.path.basename(p)[:-6] for p in glob.glob(f"{B}/out/*.jsonl"))
     for r in runs:
         cfg, t = r.rsplit("-t", 1)
+        t = t.split("-r")[0]
         w = f"{B}/work/{r}"
         lg = parse_log(f"{B}/out/{r}.jsonl")
         verdict, note = {"1": g1, "2": g2, "3": g3}[t](w)

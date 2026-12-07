@@ -1,13 +1,14 @@
 #!/bin/zsh
-# usage: run.sh <config> <task>
+# usage: run.sh <config> <task> [run#]  (run 1 keeps the old name)
 # config: pi-qwen | pi-gptoss | cc-gptoss | pi-cloud | cc-cloud
 # Each run gets a fresh copy of the repo (no .git, no .env, no local settings).
 set -u
-CFG=$1; TASK=$2
+CFG=$1; TASK=$2; RUN=${3:-1}
+SUF=""; [ "$RUN" != 1 ] && SUF="-r$RUN"
 SRC=/Users/largitdata/project/homuchen.com/homuchen.com
 B=/private/tmp/claude-501/s/743247080670/scratchpad/bench
-W=$B/work/$CFG-t$TASK
-OUT=$B/out/$CFG-t$TASK
+W=$B/work/$CFG-t$TASK$SUF
+OUT=$B/out/$CFG-t$TASK$SUF
 rm -rf $W; mkdir -p $W $B/out
 rsync -a --exclude .git --exclude '.env' --exclude '.claude/settings.local.json' $SRC/ $W/
 
@@ -34,4 +35,4 @@ cc-cloud)  perl -e 'alarm shift; exec @ARGV' $TO claude "${CCFLAGS[@]}" --model 
 esac
 rc=$?
 end=$(date +%s)
-echo "$CFG t$TASK rc=$rc secs=$((end-start))" | tee -a $B/out/summary.txt
+echo "$CFG t$TASK r$RUN rc=$rc secs=$((end-start))" | tee -a $B/out/summary.txt

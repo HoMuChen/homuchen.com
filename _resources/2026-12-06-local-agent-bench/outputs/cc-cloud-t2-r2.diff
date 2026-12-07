@@ -1,0 +1,4 @@
+35a36,38
+> 
+> 
+> ISP 解決的是「裝置怎麼連上網路」的問題，至於資料在這張網路上是怎麼被一層一層處理、送到目的地的，可以接著看[網路的架構，Layered Architecture](/posts/networking-layered-architecture/)；想知道應用程式之間又是如何透過 socket 互相溝通，則可以看 [Application Layer Overview，什麼是 Socket？](/posts/networking-application-layer-overview-what-is-socket/)．

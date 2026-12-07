@@ -13,3 +13,38 @@ pi-gptoss t3 rc=0 secs=116
 cc-gptoss t1 rc=142 secs=900
 cc-gptoss t2 rc=0 secs=203
 cc-gptoss t3 rc=0 secs=320
+pi-cloud t1 r1 rc=0 secs=16
+pi-cloud t2 r1 rc=0 secs=27
+pi-cloud t3 r1 rc=0 secs=31
+pi-cloud t1 r2 rc=0 secs=20
+pi-cloud t2 r2 rc=0 secs=26
+pi-cloud t3 r2 rc=0 secs=27
+pi-cloud t1 r3 rc=0 secs=12
+pi-cloud t2 r3 rc=0 secs=35
+pi-cloud t3 r3 rc=0 secs=26
+cc-cloud t1 r2 rc=0 secs=11
+cc-cloud t2 r2 rc=0 secs=11
+cc-cloud t3 r2 rc=0 secs=20
+cc-cloud t1 r3 rc=0 secs=9
+cc-cloud t2 r3 rc=0 secs=14
+cc-cloud t3 r3 rc=0 secs=17
+CLOUD-DONE
+pi-qwen t1 r2 rc=0 secs=321
+pi-qwen t2 r2 rc=0 secs=322
+pi-qwen t3 r2 rc=0 secs=206
+pi-qwen t1 r3 rc=0 secs=159
+pi-qwen t2 r3 rc=0 secs=143
+pi-qwen t3 r3 rc=0 secs=192
+pi-gptoss t1 r2 rc=0 secs=48
+pi-gptoss t2 r2 rc=0 secs=137
+pi-gptoss t3 r2 rc=0 secs=125
+pi-gptoss t1 r3 rc=0 secs=105
+pi-gptoss t2 r3 rc=0 secs=109
+pi-gptoss t3 r3 rc=0 secs=68
+cc-gptoss t1 r2 rc=0 secs=479
+cc-gptoss t2 r2 rc=0 secs=413
+cc-gptoss t3 r2 rc=0 secs=244
+cc-gptoss t1 r3 rc=0 secs=193
+cc-gptoss t2 r3 rc=0 secs=761
+cc-gptoss t3 r3 rc=0 secs=329
+LOCAL-DONE
