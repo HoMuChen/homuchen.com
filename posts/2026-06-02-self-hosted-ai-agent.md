@@ -163,6 +163,7 @@ agent 不該只活在終端機裡，不然你得一直盯著螢幕。它要能�
 7. [**Claude Code vs Codex：兩隻終端機 agent 其實比你想的像**](/posts/claude-code-vs-codex/)
 8. [**OpenClaw：always-on、會 heartbeat、住在通訊軟體裡的 agent**](/posts/openclaw-ai-agent/)
 9. Hermes：會自我改進的 agent——記憶與自動長技能的設計理念
+10. [**本地 AI Agent 實測：Ollama + pi，24GB 筆電能不能取代雲端**](/posts/local-ai-agent-ollama-pi/)
 
 **案例篇**：把上面的觀念落到真實專案（記帳、[**盯盤**](/posts/claude-code-stock-agent-monitor-alert/)、SEO 分析、電商、個人 wiki）。
 
