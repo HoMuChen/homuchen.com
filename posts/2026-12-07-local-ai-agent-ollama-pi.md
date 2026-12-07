@@ -1,6 +1,6 @@
 ---
 title: "本地 AI Agent 實測：Ollama + pi 在 24GB MacBook 能取代雲端嗎？"
-date: 2026-12-08
+date: 2026-12-07
 author: HoMuChen
 category: AI
 tags: [AI Agent, Ollama, 本地 AI, Claude Code, 自架 AI]

@@ -14,7 +14,7 @@
 
 | 產出 | 類型 | 狀態 | 檔案路徑 | 發布連結 |
 |------|------|------|----------|----------|
-| 本地 AI Agent 實測文 | 部落格 | 已撰寫（草稿，待 SEO review、封面） | `drafts/2026-12-08-local-ai-agent-ollama-pi.md` | — |
+| 本地 AI Agent 實測文 | 部落格 | 已發布（2026-12-07，不寄 newsletter） | `posts/2026-12-07-local-ai-agent-ollama-pi.md` | https://homuchen.com/posts/local-ai-agent-ollama-pi/ |
 | pi + 雲端模型對照組 | 實測補件 | 完成（2026-12-07，openai-codex 免費帳號，gpt-5.6-luna） | `_resources/2026-12-06-local-agent-bench/` | — |
 | 實測文 Threads（拆 idea） | Threads | 未開始 | — | — |
 
@@ -113,7 +113,7 @@
   - **隱私**：公司內部文件（例如處理財務資料）、私人的憑證這類東西，不想送上雲端
   - **還沒開始用**：依資料敏感度分工（敏感資料 → 本地做機械型工作；對外內容 → 雲端）要寫成「建議」，不能寫成「我現在這樣做」
   - **其他模型**：文章列出 24GB 以上可以試的模型（devstral-small-2:24b 15GB、qwen3.8:27b 18GB、qwen3-coder:30b / glm-4.7-flash 19GB、qwen3.6:35b-a3b 24GB），給記憶體更多的人自己試；這些都沒實測，要寫清楚
-- **待補**：兩個 SEO review、封面圖；發布後從 `self-hosted-ai-agent`、`claude-code-vs-codex` 補連結進來。不加測更大的模型（使用者 2026-12-07 決定）
+- **已完成**：兩個 SEO review、封面圖、pi + Ollama 終端機截圖 2 張（2026-12-07 發布）；從 `self-hosted-ai-agent`（系列地圖）、`claude-code-vs-codex`（模型家族段）補連結進來。不加測更大的模型（使用者 2026-12-07 決定）
 
 ## 六、交叉引用地圖
 
