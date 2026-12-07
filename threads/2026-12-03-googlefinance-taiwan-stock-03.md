@@ -6,8 +6,9 @@ source_post: /posts/googlefinance-taiwan-stock/
 idea: 一條公式在儲存格畫出近 90 天走勢：SPARKLINE 包 GOOGLEFINANCE 歷史收盤價，跟證交所逐筆比對一致
 topic: Google Sheet
 tags: [Google Sheet, 台股, SPARKLINE]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DgoPWGfmfe1
+published_at: 2026-12-07T09:23:09+08:00
 ---
 
 一條公式，在 Google Sheet 的儲存格裡畫出台積電近 90 天走勢📈
