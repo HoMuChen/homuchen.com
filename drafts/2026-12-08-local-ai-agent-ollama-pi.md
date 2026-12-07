@@ -66,6 +66,14 @@ description: "本地 AI 能真的幫你做事嗎？我用 Ollama 在 24GB MacBoo
 
 [**pi**](https://github.com/earendil-works/pi) 是一個極簡的終端機 coding agent，內建只有四個工具：**read、write、edit、bash**。如果你看過我寫的 [**OpenClaw 那篇**](/posts/openclaw-ai-agent/)，pi 其實就是 OpenClaw 底下的引擎，Flask 的作者 Armin Ronacher 有一篇 [**Pi: The Minimal Agent Within OpenClaw**](https://lucumr.pocoo.org/2026/1/31/pi/) 專門在講這件事。
 
+下面是 pi 接本地 gpt-oss:20b 跑題 1 的畫面：最後一步用 write 把 8 個檔名和「共 8 則」寫進 report.md，右下角狀態列可以看到它接的是 `(ollama) gpt-oss-20b-64k`：
+
+![pi 在終端機用本地 gpt-oss:20b 跑完題 1，寫出 8 則 approved 貼文與「共 8 則」](https://storage.googleapis.com/homuchen.com/images/local-ai-agent-ollama-pi-1.jpg)
+
+同時另開一個視窗跑 `ollama ps`，模型吃掉 12 GB、100% 跑在 GPU 上，context 65536，模型推論全部在這台電腦上完成：
+
+![ollama ps 顯示 gpt-oss-20b-64k 佔用 12 GB、100% GPU、context 65536](https://storage.googleapis.com/homuchen.com/images/local-ai-agent-ollama-pi-2.jpg)
+
 我想試它的理由很簡單：**小模型的腦容量有限，agent 本身的 prompt 越輕，留給任務的空間就越多。**
 
 實測也證實了這點。同樣是第一次呼叫模型：
