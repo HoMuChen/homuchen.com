@@ -6,8 +6,9 @@ source_post: /posts/mcp-server-tutorial-for-your-own-system/
 idea: 引導寫錯，AI 會很有自信地帶錯：叫客戶「交了跟我說」，但客戶沒權限標完成；給 AI 的引導也要寫自動測試
 topic: AI Agent
 tags: [MCP, AI Agent, 測試]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DgpEiOeGUJX
+published_at: 2026-12-07T17:07:55+08:00
 ---
 
 AI 很貼心地跟客戶說：
