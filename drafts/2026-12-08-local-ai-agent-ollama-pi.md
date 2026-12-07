@@ -10,7 +10,7 @@ description: "本地 AI 能真的幫你做事嗎？我用 Ollama 在 24GB MacBoo
 
 我的 MacBook 裡裝了 Ollama 好一陣子，卻從來沒拿它跑過 agent。
 
-每次想到「本地 AI」，腦中浮現的畫面都很美好：
+每次想到「本地 AI」（也有人叫地端 AI，就是模型跑在你自己的電腦上，不靠雲端），腦中浮現的畫面都很美好：
 
 * **成本**：有電腦就能跑，不用另外買 API、買訂閱
 * **隱私**：公司內部的財務資料、私人的憑證，這些東西我其實不太想丟上雲端
@@ -48,11 +48,12 @@ description: "本地 AI 能真的幫你做事嗎？我用 Ollama 在 24GB MacBoo
 
 ## 測試環境：24GB MacBook 跑得動什麼？
 
+* **測試日期**：2026 年 12 月 6～7 日（本地模型更新很快，結果只代表這個時間點）
 * **電腦**：MacBook Pro M5、24GB 記憶體
 * **軟體**：Ollama 0.30.6、pi 1.8.0、Claude Code 2.1.337
 * **本地模型**：
   * **qwen3:14b**（Q4 量化，9.3GB），context 開 32K
-  * **gpt-oss:20b**（OpenAI 的開源模型，13GB），context 開 64K
+  * **gpt-oss:20b**（[**OpenAI 的開源模型**](https://openai.com/index/introducing-gpt-oss/)，13GB），context 開 64K
 * **雲端對照組**：Claude Code + Sonnet、pi + ChatGPT 帳號登入的 gpt-5.6-luna
 
 為什麼只測到 20B 左右？因為 Mac 的記憶體是 CPU 和 GPU 共用的，macOS 預設只讓 GPU 用大約 2/3～3/4。24GB 的機器，模型實際能用的大概就 16～18GB。gpt-oss:20b 開 64K context 載入後佔 12GB，這時候整台電腦只剩 11% 的空閒記憶體（我還開著好幾個 Claude Code 視窗😂）。
@@ -63,7 +64,7 @@ description: "本地 AI 能真的幫你做事嗎？我用 Ollama 在 24GB MacBoo
 
 我平常用的是 Claude Code，它可以直接接 Ollama（後面會講怎麼設定）。但我想另外試一個更輕的 agent：**pi**。
 
-pi 是一個極簡的終端機 coding agent，內建只有四個工具：**read、write、edit、bash**。如果你看過我寫的 [**OpenClaw 那篇**](/posts/openclaw-ai-agent/)，pi 其實就是 OpenClaw 底下的引擎。
+[**pi**](https://github.com/earendil-works/pi) 是一個極簡的終端機 coding agent，內建只有四個工具：**read、write、edit、bash**。如果你看過我寫的 [**OpenClaw 那篇**](/posts/openclaw-ai-agent/)，pi 其實就是 OpenClaw 底下的引擎，Flask 的作者 Armin Ronacher 有一篇 [**Pi: The Minimal Agent Within OpenClaw**](https://lucumr.pocoo.org/2026/1/31/pi/) 專門在講這件事。
 
 我想試它的理由很簡單：**小模型的腦容量有限，agent 本身的 prompt 越輕，留給任務的空間就越多。**
 
@@ -74,7 +75,7 @@ pi 是一個極簡的終端機 coding agent，內建只有四個工具：**read�
 
 Claude Code 光是系統提示、工具說明就塞了五倍多的內容。對雲端大模型來說無所謂，但對本地小模型，這就是一大塊負擔。之前在 [**Agent Instruction 那篇**](/posts/agent-instruction-claude-md/)提過指令要精簡，換成小模型，這件事又更重要了。
 
-## 設定：Ollama + pi，以及 context 的坑
+## Ollama 怎麼接 pi 和 Claude Code？先避開 context 的坑
 
 ### 坑：Ollama 預設的 context 很小
 
@@ -123,7 +124,7 @@ pi --provider ollama --model gpt-oss-20b-64k
 
 ### Claude Code 接 Ollama
 
-Ollama 從 v0.14 開始支援 Anthropic 的 API 格式，所以 Claude Code 只要改幾個環境變數就能接上：
+Ollama 從 [**v0.14 開始支援 Anthropic 的 API 格式**](https://ollama.com/blog/claude)，所以 Claude Code 只要改幾個環境變數就能接上（[**Ollama 官方的 Claude Code 設定說明**](https://docs.ollama.com/integrations/claude-code)）：
 
 ```bash
 ANTHROPIC_BASE_URL=http://localhost:11434 \
@@ -237,7 +238,16 @@ qwen 的表現則是把連結硬黏在段落結尾，有一次還把同兩個連
 
 我的解讀是 Claude Code 是為雲端大模型設計的：工具多、系統提示長，大模型可以消化，小模型就被淹沒了。**小模型配極簡的 agent，才能把有限的腦容量花在任務上。**
 
-## 雲端也不一定要花錢
+## 這個測試的限制
+
+先講清楚這次測試沒辦法回答什麼，免得結論被放太大：
+
+* **次數不多**：每個組合每題只跑 3 次，看得出趨勢，但不是嚴謹的 benchmark
+* **題目是我自己的工作**：三道題都來自我的中文內容 repo，換成寫程式、或英文任務，結果可能不一樣
+* **只測到 20B**：24GB 能跑的最大級距大概就到這裡，更大的模型我沒測（文末有列可以試的）
+* **評分有一部分是人工**：題 1、題 3 的規範用腳本檢查，題 2 的 diff 和題 3 的內容品質是我自己看的
+
+## 不想花錢，一定要用本地模型嗎？
 
 測到一半我發現一件事：**pi 可以直接用訂閱帳號登入雲端模型**，不用另外付 API 費用。但各家的狀況不一樣：
 
@@ -262,9 +272,11 @@ qwen 的表現則是把連結硬黏在段落結尾，有一次還把同兩個連
 * **不能上雲的東西**（公司財務資料、私人憑證）→ 交給本地模型，但只做**機械型的工作**：整理、查詢、照規則批次處理。而且要**看產出、看 diff**，不能只聽它回報
 * **本來就要公開的東西**（文章、Threads）→ 交給雲端模型。反正最後要發出去，沒有隱私問題，而且品質差非常多
 
+還有一個要特別注意的地方：**pi 沒有內建權限系統**，它的 README 寫得很清楚，它就是用啟動它的那個使用者的權限在跑。所以如果真的要讓本地 agent 碰財務資料或憑證，最好開一個只放必要檔案的資料夾、或用另一個權限受限的帳號跑，不要直接在整個家目錄裡放它亂跑。
+
 坦白說，我自己還沒有開始這樣分工，這是測完之後的建議。但至少我知道，如果哪天要處理不能外流的資料，本地模型不是不能用，**是要挑工作、要盯著它。**
 
-## 記憶體更多的話，可以試試這些模型
+## 本地模型推薦：記憶體更多的話，可以試試這些
 
 這次只測到 gpt-oss:20b，因為 24GB 再大就塞不太下了。如果你的電腦記憶體更多，下面這幾顆在 Ollama 上都找得到，可以自己試試（**這些我都沒有實測**，大小是 Ollama 模型庫列的 Q4 版本）：
 
@@ -279,6 +291,24 @@ qwen 的表現則是把連結硬黏在段落結尾，有一次還把同兩個連
 照前面「GPU 大約只能用 2/3～3/4 記憶體」來估，19GB 這一級我會建議 32GB 以上的電腦，24GB 那顆要更多。這是我的估算，不是實測。
 
 記得用前面的 Modelfile 方法把 context 拉高，不然 agent 跑不起來。
+
+## 常見問題
+
+### 本地 AI 需要多少記憶體？
+
+**以我的測試來說，24GB 是能把 gpt-oss:20b 當 agent 跑的起點。** 以 Mac 來說，GPU 大約只能用 2/3～3/4 的記憶體，24GB 實際能給模型的大概 16～18GB，剛好塞得下 gpt-oss:20b 開 64K context。16GB 的電腦我沒測，照這個比例，能給模型的大概只剩 10～12GB，就只能選更小的模型了。
+
+### Ollama 可以接 Claude Code 嗎？
+
+**可以。** Ollama v0.14 之後支援 Anthropic 的 API 格式，設定 `ANTHROPIC_BASE_URL` 指到 Ollama 就能用。但實測下來，小模型配 Claude Code 比配 pi 慢好幾倍，還會卡迴圈，我比較推薦配 pi。
+
+### 本地模型能取代 ChatGPT、Claude 嗎？
+
+**還不行。** 在我的測試裡，查詢、跑工具這類機械型工作，本地模型勉強做得到；但要守規範、要有品味的內容生產，本地 9 次只有 1 次守住規範，雲端模型幾乎都做得到。
+
+### Ollama 的 context 怎麼調高？
+
+用 Modelfile 另外建一個版本：`FROM` 原本的模型，加一行 `PARAMETER num_ctx 65536`，再用 `ollama create` 建立。新版本跟原本的模型共用權重，不會多佔硬碟。
 
 ## 結論
 
