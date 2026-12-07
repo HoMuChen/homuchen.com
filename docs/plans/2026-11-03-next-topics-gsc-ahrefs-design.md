@@ -175,7 +175,7 @@ FinLab（DR 17）排得上「量化交易」、yu-wenhao（DR 24）排得上「c
 | B 篇台股版 skill 開源 | GitHub repo | 已發布（2026-11-06，MIT，一鍵腳本端到端實測 1 分 52 秒） | `../tw-market-breadth-skill/` | https://github.com/HoMuChen/tw-market-breadth-skill |
 | C. 回測是什麼（股票回測入門與 6 個坑） | 部落格 | 已發布（2026-11-11） | `posts/2026-11-11-what-is-backtesting.md` | https://homuchen.com/posts/what-is-backtesting/ |
 | C 篇 Threads（拆 idea） | Threads | 待撰寫 | — | — |
-| LINE 串接草稿 | 部落格 | 草稿待發 | `drafts/2026-07-14-ai-agent-line-bot-tutorial.md` | — |
+| LINE 串接草稿 | 部落格 | 放棄（2026-12-06，已不再使用 Hermes；草稿已刪除，可從 git 歷史找回） | ~~`drafts/2026-07-14-ai-agent-line-bot-tutorial.md`~~ | — |
 | claude-code-vs-codex title | 部落格更新 | 待做 | `posts/2026-06-24-claude-code-vs-codex.md` | — |
 | hermes-ai-agent title | 部落格更新 | 待做 | `posts/2026-07-03-hermes-ai-agent.md` | — |
 

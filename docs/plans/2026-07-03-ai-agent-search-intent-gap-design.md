@@ -93,7 +93,7 @@
 
 | # | 暫定 slug | 主題 | 承接搜尋意圖 | Cluster | 狀態 | 檔案路徑 | 發布連結 |
 |---|-----------|------|--------------|---------|------|----------|----------|
-| 1 | `ai-agent-line-bot-tutorial` | AI agent 串接 LINE 手把手教學（Messaging API + webhook） | hermes agent 串接 line 全群 | agent 通路 | 草稿 | `drafts/2026-07-14-ai-agent-line-bot-tutorial.md` | |
+| 1 | `ai-agent-line-bot-tutorial` | AI agent 串接 LINE 手把手教學（Messaging API + webhook） | hermes agent 串接 line 全群 | agent 通路 | 放棄（2026-12-06，已不再使用 Hermes；草稿已刪除） | — | |
 | 2 | `claude-code-auto-trading` | Claude Code 能自動下單嗎？從盯盤到交易機器人的距離 | claude code 自動交易機器人、量化交易 | AI+股票 | 未開始 | | |
 | 3 | `self-hosted-ai-agent-hardware` | 跑自架 AI agent 要什麼電腦？（舊筆電/Mac mini/VPS/樹莓派＋費用） | ai agent 電腦、自架ai | 自架 agent | 未開始 | | |
 | 4 | `ai-agent-notification-debug` | AI agent 通知沒收到怎麼辦？排程與通知 debug 指南 | 問ai盤後下單但沒收到通知 | 自架 agent | 未開始 | | |

@@ -1,0 +1,8 @@
+20c20
+< 那到底是誰提供這些links及switches給我們的裝置去連接上呢？就是網際網路服務供應商，Internet Service Provider，ISP．
+---
+> 那到底是誰提供這些links及switches給我們的裝置去連接上呢？就是網際網路服務供應商，Internet Service Provider，ISP．[閱讀更多關於網路分層架構](/posts/networking-layered-architecture/)[閱讀更多關於應用層協議](/posts/networking-application-layer-overview-what-is-socket/)
+35c35
+< 於是網路就成了階層式的架構，上下層的客戶關係，同層之間也會互相連接，各個供應商自己負責建設自己的基礎設施及設定路由，封包的傳送可能會有經濟的考量(盡量不走上層供應商，因為要錢，只在同層之間交換)、或者是政治考量(不想封包經過某某國家的設備，或是所以封包都要經過某地，以利監控、阻擋某些來源)．
+---
+> 於是網路就成了階層式的架構，上下層的客戶關係，同層之間也會互相連接，各個供應商自己負責建設自己的基礎設施及設定路由，封包的傳送可能會有經濟的考量(盡量不走上層供應商，因為要錢，只在同層之間交換)、或者是政治考量(不想封包經過某某國家的設備，或是所以封包都要經過某地，以利監控、阻擋某些來源)．[想要深入了解應用層協議？](/posts/networking-application-layer-overview-what-is-socket/)[想要深入了解網路分層架構？](/posts/networking-layered-architecture/)

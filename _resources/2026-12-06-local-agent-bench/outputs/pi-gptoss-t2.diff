@@ -1,0 +1,7 @@
+33c33
+< ![networking](https://storage.googleapis.com/homuchen.com/images/isp-3.jpg)
+---
+> !\[networking\](https://storage.googleapis.com/homuchen.com/images/isp-3.jpg)
+34a35,36
+> 參考[『網路分層架構』](/posts/networking-layered-architecture/) 以及[『Application 層及 socket 範例』](/posts/networking-application-layer-overview-what-is-socket/)
+> 

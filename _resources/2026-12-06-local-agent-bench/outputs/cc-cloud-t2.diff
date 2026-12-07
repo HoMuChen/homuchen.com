@@ -1,0 +1,7 @@
+21a22
+> 如果你想知道資料在這些裝置之間是怎麼被一層一層處理的，可以接著看[網路的分層架構](/posts/networking-layered-architecture/)．
+22a24
+> 
+35a38,39
+> 
+> 了解了網路的組成與 ISP 之後，下一步可以看看[分層架構](/posts/networking-layered-architecture/)如何把複雜的網路拆成一層一層，以及最上層的[應用層與 Socket](/posts/networking-application-layer-overview-what-is-socket/) 是怎麼讓程式透過網路溝通的．
