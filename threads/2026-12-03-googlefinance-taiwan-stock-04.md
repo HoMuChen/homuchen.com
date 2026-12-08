@@ -6,8 +6,9 @@ source_post: /posts/googlefinance-taiwan-stock/
 idea: 一張打開就自己更新的持股損益表：只填代號、股數、成本價，其他用公式；changepct 別再套百分比、volume 單位是股
 topic: 台股
 tags: [Google Sheet, 台股, GOOGLEFINANCE]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DgrtQU9GQTh
+published_at: 2026-12-08T17:42:13+08:00
 ---
 
 一張打開就自己更新的持股損益表，只要自己填三欄：
