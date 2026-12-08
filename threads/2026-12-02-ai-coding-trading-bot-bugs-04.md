@@ -6,8 +6,9 @@ source_post: /posts/ai-coding-trading-bot-bugs/
 idea: 期貨回測換月用比例還原，把隔夜真實漲跌一起抹掉，憑空多出獲利；回測最可怕的是讓結果變好看的 bug
 topic: 台股
 tags: [台股, 回測, 期貨]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/Dgq3S8HE0C-
+published_at: 2026-12-08T09:50:52+08:00
 ---
 
 回測最可怕的 bug，是讓結果變好看的那種。
