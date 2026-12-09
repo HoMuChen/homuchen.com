@@ -6,8 +6,9 @@ source_post: /posts/mcp-server-tutorial-for-your-own-system/
 idea: 做 MCP server 時工具要照「人要做的事」切，不要照 API 切：用 my_work、report_work 取代一支支 API
 topic: AI Agent
 tags: [MCP, AI Agent, Claude Code]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/Dgta_rKGU9F
+published_at: 2026-12-09T09:41:25+08:00
 ---
 
 做 MCP server 最直覺的做法，是把現有 API 一支一支包成工具：
