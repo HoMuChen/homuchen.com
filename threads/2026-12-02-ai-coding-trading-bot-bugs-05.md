@@ -6,8 +6,9 @@ source_post: /posts/ai-coding-trading-bot-bugs/
 idea: 一個馬上能用的 prompt：寫完程式後叫 AI 列出它對外部資料、API、時間的假設
 topic: claude code
 tags: [Claude Code, Prompt, AI 寫程式]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DguV7ohmeDP
+published_at: 2026-12-09T18:16:08+08:00
 ---
 
 Claude Code 寫完一段程式，我現在一定會追問這一句：
