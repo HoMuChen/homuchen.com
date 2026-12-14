@@ -6,7 +6,7 @@ source_post: /posts/google-sheet-how-to-do-bookkeeping/
 idea: 《金錢心理學》觀點：商人想辦法讓付錢變無痛，記帳剛好把那份「痛」還給你，所以記帳本身就會讓人少花錢
 topic: 理財
 tags: [記帳, 金錢心理學, 理財]
-status: draft
+status: approved
 threads_url:
 ---
 

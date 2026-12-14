@@ -6,7 +6,7 @@ source_post: /posts/google-sheet-how-to-do-bookkeeping/
 idea: 記帳的各分類小計不用每類各打一條 SUMIF，用一條 QUERY 就自動列出、新增資料自動更新
 topic: Google Sheet
 tags: [Google Sheet, 記帳, QUERY]
-status: draft
+status: approved
 threads_url:
 ---
 

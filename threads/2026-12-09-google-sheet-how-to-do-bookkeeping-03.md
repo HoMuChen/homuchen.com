@@ -6,7 +6,7 @@ source_post: /posts/google-sheet-how-to-do-bookkeeping/
 idea: 用 Google 表單做一個放在手機桌面、按一下就能記帳的「App」：從試算表建表單、三個題目、加到主畫面
 topic: Google Sheet
 tags: [Google Sheet, Google 表單, 記帳]
-status: draft
+status: approved
 threads_url:
 ---
 
