@@ -6,8 +6,9 @@ source_post: /posts/google-sheet-how-to-do-bookkeeping/
 idea: 記帳不用選一種工具：手機用表單快速記、電腦用試算表＋公式看分析，記的時候無痛、看的時候清楚
 topic: 理財
 tags: [記帳, Google Sheet, Google 表單]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/Dg_YGJaDJFx
+published_at: 2026-12-16T09:02:08+08:00
 ---
 
 下載記帳 App，用三天就放棄。
