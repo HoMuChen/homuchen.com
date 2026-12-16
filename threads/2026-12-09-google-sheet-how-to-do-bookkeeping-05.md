@@ -6,8 +6,9 @@ source_post: /posts/google-sheet-how-to-do-bookkeeping/
 idea: 記帳的演進路線：表單手動 3 步 → 試算表手動輸入 → AI 對話記帳一句話；不用一步到位，先養成習慣再升級
 topic: AI Agent
 tags: [記帳, Claude Code, AI Agent]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhATmuCGQaO
+published_at: 2026-12-16T17:42:17+08:00
 ---
 
 「今天午餐花了 120」
