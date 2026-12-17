@@ -215,7 +215,7 @@ LINE 的 [Messaging API](https://developers.line.biz/en/docs/messaging-api/recei
 2. **MVP 是什麼？** 我的答案是「收得完整、agent 讀得到」就好，分析之後再加。範圍越小，一天做完的機會越大。
 3. **哪些事交給系統，哪些交給 agent？** 固定、量大的（轉文字、分類）交給系統；臨時、需要判斷的（這個客戶最近怎樣）交給 agent。
 
-然後把這些講給 Claude Code 聽，剩下的就是一路做決定。如果你還沒用過 Claude Code，可以先從 [**Vibe Coding 做網頁完整實戰**](/posts/vibe-coding-build-portfolio-website/) 開始，體驗一下「出一張嘴」的開發方式。
+然後把這些講給 Claude Code 聽，剩下的就是一路做決定。如果你還沒用過 Claude Code，可以先從 [**Vibe Coding 做網頁完整實戰**](/posts/vibe-coding-build-portfolio-website/) 開始，體驗一下「出一張嘴」的開發方式。畫面想做得有質感一點，可以看 [**Vibe Coding 擺脫 AI 味**](/posts/vibe-coding-avoid-ai-style-how-to-make-high-quality-website/)。
 
 ## 常見問題
 

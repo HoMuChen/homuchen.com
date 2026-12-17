@@ -119,7 +119,7 @@ description: "想用 Google Sheet 記帳卻不知從何開始？這篇教你 4 �
 
 **④ 想看每日花費趨勢**——可以搭配迷你折線圖 `SPARKLINE`，在格子裡直接畫出趨勢線。這個我之前有寫一篇專門的教學：[**Google Sheet 用 SPARKLINE 做迷你圖表**](/posts/google-sheet-sparkline/)，記帳的趨勢視覺化超好用。
 
-如果你還想更進一步，把記帳資料做成像損益表那樣的月度報表，我寫過一篇 [**用 Google Sheet 製作股票損益表**](/posts/google-sheet-stock-income-statement/)，裡面用到的表格與公式邏輯，搬來做「支出損益表」也完全通用。
+如果你還想更進一步，把記帳資料做成像損益表那樣的月度報表，我寫過一篇 [**用 Google Sheet 製作股票損益表**](/posts/google-sheet-stock-income-statement/)，裡面用到的表格與公式邏輯，搬來做「支出損益表」也完全通用。想把持股市值也放進來、讓股價自動更新，公式可以看 [**GOOGLEFINANCE 台股教學**](/posts/googlefinance-taiwan-stock/)。
 
 > 💡 想更系統地學 Google Sheet 這套自動化工具，我有開一門 [**Claude Code 實戰課**](/courses/)，從 0 帶你用 AI 做出這類自己的小工具。
 

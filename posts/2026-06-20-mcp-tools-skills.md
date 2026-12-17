@@ -152,7 +152,7 @@ Skill 有兩個很迷人的特點：
 
 ### MCP 跟 Skill 差在哪？要用哪個？
 
-**它們不在同一層，不是二選一。** MCP（或 script）解決「agent 接不接得到外部」，Skill 解決「agent 知不知道怎麼把事做對」。你通常兩個都要：用 MCP/script 讓它拿得到資料，用 skill 教它怎麼分析。多數人卡住的其實是後者。
+**它們不在同一層，不是二選一。** MCP（或 script）解決「agent 接不接得到外部」，Skill 解決「agent 知不知道怎麼把事做對」。你通常兩個都要：用 MCP/script 讓它拿得到資料，用 skill 教它怎麼分析。多數人卡住的其實是後者。想看一個現成的例子，可以看我把[**國外很紅的股票分析 skill 改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)的過程。
 
 ### 寫 Skill 需要會程式嗎？
 

@@ -105,7 +105,7 @@ AI Agent 的「大腦」是大語言模型（LLM）。過去兩年，GPT-4、Cla
 
 其實關係很大。因為 AI Agent 最大的特點就是 — **你不需要會寫程式也能用**。
 
-你只要用白話文描述你想完成的事情就好。像是：「幫我整理這個資料夾」「幫我做一份市場研究」「幫我把這份逐字稿整理成重點」— Agent 會自己搞定剩下的事。
+你只要用白話文描述你想完成的事情就好。像是：「幫我整理這個資料夾」「幫我做一份市場研究」「幫我把這份逐字稿整理成重點」— Agent 會自己搞定剩下的事。（逐字稿怎麼用 AI 產生，可以看 [**Whisper 中文轉錄實測**](/posts/whisper-chinese-cloudflare-transcription/)。）
 
 如果你覺得這聽起來很像之前我分享過的，用 Google Sheet 搭配公式來[**自動記帳**](/posts/google-sheet-how-to-do-bookkeeping/)或[**追蹤股票**](/posts/google-sheet-stock-income-statement/)的概念 — 沒錯，方向很像。只是 AI Agent 把這件事提升到了另一個層次：你不需要自己設計公式或流程了，直接用白話文說你要什麼結果就好。
 

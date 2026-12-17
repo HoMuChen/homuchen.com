@@ -181,7 +181,7 @@ description: "從 Google Sheet 股票損益表，到一個早上叫 Claude Code 
 
 ### 我不會寫程式，可以做嗎？
 
-可以，這就是我想分享的重點。你需要的是**把需求講清楚的能力**，以及看懂它做出來的東西對不對。如果你想先體驗這種「出一張嘴」的開發方式，可以看我的 [**Vibe Coding 做網頁完整實戰**](/posts/vibe-coding-build-portfolio-website/)。
+可以，這就是我想分享的重點。你需要的是**把需求講清楚的能力**，以及看懂它做出來的東西對不對。如果你想先體驗這種「出一張嘴」的開發方式，可以看我的 [**Vibe Coding 做網頁完整實戰**](/posts/vibe-coding-build-portfolio-website/)。覺得 AI 做出來的畫面都長得很像，再看這篇 [**Vibe Coding 擺脫 AI 味**](/posts/vibe-coding-avoid-ai-style-how-to-make-high-quality-website/)。
 
 ### 跟記帳 App 的資產功能有什麼不一樣？
 

@@ -35,6 +35,8 @@ description: "我用 Claude Code 把抓股價的腳本，升級成一隻會自�
 
 > 利益揭露 & 免責：本文沒有業配、沒有聯盟連結。文中的回測數字是研究參考，**回測績效不代表未來表現，更不是投資建議**。我自己掏錢、自己踩坑，分享的是工程做法，不是叫你買哪檔。
 
+> 💡 如果你不想從頭做一隻 agent，只想裝現成的股票分析 skill，可以先看這篇：[**Claude 股票分析 Skill 推薦：國外最紅的 tradermonty，我把它改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)。
+
 ## 為什麼要從「抓股價」升級成「自己盯盤」
 
 前一篇那套已經很好用了：FinMind 抓台股資料、本地存 CSV、想看什麼跟 Claude Code 講一聲就好。

@@ -140,6 +140,8 @@ Cache-Control: public, max-age=31536000, immutable
 * HTML → `Cache-Control: no-cache`（讓 browser 每次驗證）
 * API JSON → `Cache-Control: private, max-age=60`
 
+這裡講的是 browser 和 CDN 這一層的快取。如果你要找的是 server 端、資料庫前面那層快取（cache aside、write through、write back），可以看 [**資料庫快取策略**](/posts/databse-chache-strategies/)。
+
 ### ETag / If-None-Match（內容指紋驗證）
 
 * **ETag** — Server 對 response body 算的指紋（hash），放在 response。

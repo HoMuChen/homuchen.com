@@ -10,7 +10,7 @@ description: "FinMind 是台股開源金融資料 API。免費版每小時 600 �
 
 **快速總結（TL;DR）**：**FinMind** 是一個以台股為主的開源金融資料平台，用 API 或 Python 套件就能抓股價、三大法人、融資融券、財報、期貨等資料。**免費版**未登入每小時 300 次、註冊拿 token 後 600 次，可用 45 種資料集，追蹤幾十檔股票綽綽有餘；但「一次抓全市場」、還原股價、盤中即時、分點這些要付費方案（Backer NT$699/月起）。我自己付費用 Sponsor 年繳，這篇是第一手實測整理（價格以 2026 年 10 月官網為準）。
 
-我第一次用 FinMind，是因為 Google Sheet 的 `GOOGLEFINANCE` 抓台股一直出現 `#N/A`😫
+我第一次用 FinMind，是因為 Google Sheet 的 `GOOGLEFINANCE` 抓台股一直出現 `#N/A`😫（後來實測才知道，抓不到的是上櫃股，上市股其實可以，寫法在 [**GOOGLEFINANCE 台股教學**](/posts/googlefinance-taiwan-stock/)）
 
 那時候我寫了一篇 [**用 Claude Code 建台股追蹤系統**](/posts/claude-code-finmind-stock-tracking/)，用免費方案抓收盤價、記持倉，覺得「免費就夠了啦」。
 
@@ -309,6 +309,7 @@ FinMind 是我目前覺得抓台股資料最省事的方式：資料整理好、
 * [**用 Claude Code 建台股追蹤系統 — AI 幫你接 API、管持倉**](/posts/claude-code-finmind-stock-tracking/)
 * [**用 Claude Code 打造台股 AI Agent：盤前選股、盤中盯盤、訊號發 Telegram**](/posts/claude-code-stock-agent-monitor-alert/)
 * [**網格交易回測：用台積電 6 年資料實測**](/posts/grid-trading-backtest-tsmc/)（資料就是用 FinMind 抓的）
+* [**AI 選股實測：我讓 AI 回測 140 個台股策略，只有 2 種活下來**](/posts/ai-stock-picking-taiwan-backtest/)（一樣是 FinMind 的資料）
 * [**用 Claude Code + Shioaji 打造自動下單機器人**](/posts/claude-code-shioaji-auto-trading-bot/)
 * [**Google Sheet 股票損益計算：自動更新最新股價**](/posts/google-sheet-stock-income-statement/)（還在用 GOOGLEFINANCE 的話）
 

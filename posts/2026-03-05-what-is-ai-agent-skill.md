@@ -5,8 +5,10 @@ author: HoMuChen
 category: AI
 tags: [AI, AI agent, Skill, Claude, Claude Cowork, Agentic AI]
 image: https://storage.googleapis.com/homuchen.com/images/what-is-ai-agent-skill-0.jpg
-description: "想搞懂 AI Agent Skill 是什麼？Skill 就像給 AI 助理一份 SOP 手冊，讓它用你想要的方式做事。不用寫程式，只要會打字就能客製化你的 AI Agent。"
+description: "Skill 是什麼？Skill 就像給 AI 助理的 SOP 手冊：一個資料夾加一份 SKILL.md，讓 AI Agent 每次都照你的方式做事。附我實際在用的 SKILL.md 範例、Skill 跟 prompt 和 MCP 的差別，不用寫程式也能做。"
 ---
+
+> **Skill 是什麼？** Skill 是一份寫給 AI Agent 的 SOP 手冊：一個資料夾，裡面放一個叫 `SKILL.md` 的文字檔，寫清楚「什麼時候用」和「事情要怎麼做」。AI 遇到對應的任務會自己讀它，照你的方式做事，不用你每次從頭教。它用平常的話寫就可以，**不需要會寫程式**，Claude、Codex、Gemini CLI、Cursor 等工具都支援。
 
 你有沒有這種經驗？
 
@@ -29,6 +31,7 @@ description: "想搞懂 AI Agent Skill 是什麼？Skill 就像給 AI 助理一�
 * Skill 到底是什麼？
 * 沒有 Skill 跟有 Skill 的差別有多大？
 * Skill 可以用在哪些地方？
+* 一個 Skill 實際長什麼樣子（附範例）
 * 為什麼你不需要會寫程式也能用 Skill
 
 ---
@@ -150,13 +153,74 @@ AI Agent Skill 的核心就是一份 Markdown 檔案，裡面用**自然語言**
 
 ---
 
+## 一個 Skill 長什麼樣子？（SKILL.md 範例）
+
+**最小的 Skill 就是一個資料夾，加一個 `SKILL.md`。** 檔案分成兩部分：最上面的 `name` 和 `description` 告訴 AI「這是什麼、什麼時候用」，下面的內文告訴它「怎麼做」。
+
+這是我自己在用的寫作風格 Skill，節錄幾段、稍微簡化給你看：
+
+```markdown
+---
+name: homuchen-writing-style
+description: |
+  以 HoMuChen 的部落格寫作風格撰寫繁體中文文章。
+  當使用者要求寫文章、部落格文章、讀書筆記、生活分享、技術文章時使用此 skill。
+---
+
+# HoMuChen 部落格寫作風格指南
+
+## 語言與語調
+
+- 繁體中文為主，技術專有名詞保留英文
+- 口語化但不隨便：像在跟朋友解釋一件事
+- 適度自嘲幽默：偶爾開自己玩笑，展現真實的一面
+
+## 禁止事項
+
+- 不要用過於正式或學術的語調
+- 不要只有理論沒有生活化的例子
+```
+
+就這樣，真的只是一份文件 😄
+
+這裡最重要的是 **`description`**。AI 平常只會看到每個 Skill 的名稱和描述，判斷這次用得到，才會打開完整內容來讀。所以描述要寫清楚「什麼情況要用它」，不然 Skill 寫得再好，AI 也不會想到要拿出來用。這種「先看目錄、需要再翻內文」的設計，也讓你可以裝很多個 Skill，不會一次塞爆 AI 的記憶。
+
+更完整的欄位規定，可以看官方的 [**Agent Skills 規格**](https://agentskills.io/specification)。
+
+---
+
 ## 為什麼現在是開始用 Skill 的好時機？
 
-2025 年底，Anthropic 開放了 Skill 的規範，讓 Skill 不只是 Claude 的專屬功能，而是逐漸成為跨平台的開放標準。2026 年初，更推出了 Cowork Plugins，讓 Claude 可以直接連接 Gmail、Google Drive、Microsoft 365 等工具。
+2025 年底，Anthropic 開放了 Skill 的規範，讓 Skill 不只是 Claude 的專屬功能，而是變成跨平台的開放標準。現在 Codex、Gemini CLI、Cursor、GitHub Copilot 都在[**官方的支援清單**](https://agentskills.io/clients)上，同一份 Skill 可以帶著走。2026 年初，更推出了 Cowork Plugins，讓 Claude 可以直接連接 Gmail、Google Drive、Microsoft 365 等工具。
 
 這代表什麼？**Skill 正在從「進階玩家才會用的功能」變成「AI 工作的基本配備」。**
 
 現在開始學 Skill，就像十幾年前開始學用手機 app 一樣。你不一定要第一個會，但早點學會，就能早點把那些重複、瑣碎的工作交給 AI 去做。
+
+---
+
+## 常見問題
+
+### Skill 跟 prompt 差在哪？
+
+**Prompt 是你這次交代的話，Skill 是寫好、可以一直重複用的做法。** 如果你發現自己一直貼同一段指令給 AI，那段指令就很適合變成 Skill。
+
+### Skill 跟 MCP 差在哪？
+
+**MCP 讓 AI 接得到外部的工具和資料，Skill 教 AI 怎麼把事情做對。** 兩個可以一起用，不是二選一。完整比較在 [**MCP / Tools / Skills：AI Agent 的三種能力擴充**](/posts/mcp-tools-skills/)。
+
+### 用 Skill 要付費嗎？
+
+Claude 的免費版就能用，[**官方說明**](https://support.claude.com/en/articles/12512180-use-skills-in-claude)寫的是 Free、Pro、Max、Ultra、Team、Enterprise 方案都支援，但要先在設定裡打開 Code execution and file creation。
+
+### Skill 要放在哪裡？
+
+- **Claude 網頁版**：把 Skill 資料夾壓成 ZIP，從側邊欄的 Plugins 上傳
+- **Claude Code**：放在 `~/.claude/skills/` 底下，所有專案都能用；放在專案裡的 `.claude/skills/`，就只有那個專案會用到
+
+### 有現成的 Skill 可以直接裝嗎？
+
+有，很多人把自己的 Skill 開源在 GitHub 上。像我就試過一套國外很紅的股票分析 Skill，還把其中一個改成台股版，安裝步驟寫在 [**Claude 股票分析 Skill 推薦：國外最紅的 tradermonty，我把它改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)。裝別人的 Skill 之前，記得先打開來看看它寫了什麼，尤其是裡面有附程式的。
 
 ---
 
@@ -174,5 +238,14 @@ AI Agent Skill 的核心就是一份 Markdown 檔案，裡面用**自然語言**
 從[第一篇的 Cowork 介紹](/posts/claude-cowork-ai-from-chat-to-work/)、[第二篇的 Agent vs ChatBot](/posts/what-is-ai-agent-vs-chatbot/)、[第三篇的 Agent 怎麼思考](/posts/ai-agent-how-it-thinks/)，到今天的 Skill——你已經對 AI Agent 有了完整的基礎認識。
 
 接下來的應用篇，我們要開始**實際動手**了！下一篇會帶你用 AI Agent 自動整理你的檔案，讓你親眼看到 Agent 搭配 Skill 在現實中跑起來有多爽 😎
+
+---
+
+**喜歡這篇文章嗎？**
+
+📧 [訂閱 Newsletter](https://homuchen.com/#/portal/signup) — 新文章直接寄到你信箱
+🎬 [追蹤我的 YouTube](https://www.youtube.com/@homuchen-build-ai) — 看 AI / 工具實作影片
+💬 [加我的 LINE](https://line.me/R/ti/p/@673duklg?oat_content=url&ts=04121539) — 有問題隨時問我
+🧵 [追蹤 Threads](https://www.threads.net/@homuchen.build.ai) — 平常的工程隨筆
 
 掰掰～👋

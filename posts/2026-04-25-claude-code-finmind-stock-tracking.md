@@ -8,13 +8,15 @@ image: https://storage.googleapis.com/homuchen.com/images/claude-code-finmind-st
 description: "不用寫程式，用 Claude Code 接 FinMind API 自動抓台股資料、每天收盤後更新、還能用對話追蹤你的持倉。工程師的台股追蹤系統，原來可以這麼建。"
 ---
 
-**快速總結（TL;DR）**：本文示範如何用 Claude Code 串接 FinMind 的免費台股 API，建立每天自動更新收盤價、用對話記錄持倉的個人系統。整個過程不需要自己寫一行 Python，從零到可用大約 30 分鐘。適合**有在用 Google Sheet 追蹤台股、但受夠 GOOGLEFINANCE 不穩定**的個人投資者。
+**快速總結（TL;DR）**：本文示範如何用 Claude Code 串接 FinMind 的免費台股 API，建立每天自動更新收盤價、用對話記錄持倉的個人系統。整個過程不需要自己寫一行 Python，從零到可用大約 30 分鐘。適合**有在用 Google Sheet 追蹤台股、但遇到 GOOGLEFINANCE 抓不到上櫃股，或想把資料留在自己電腦**的個人投資者。
+
+> 只想找現成的股票分析 skill 直接裝來用？看這篇：[**Claude 股票分析 Skill 推薦：國外最紅的 tradermonty，我把它改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)。
 
 我之前寫過一篇 [**Google Sheet 股票損益表**](/posts/google-sheet-stock-income-statement/)，教大家用 `GOOGLEFINANCE` 函數自動帶入股價。那篇到現在都還有不少人在看，顯然大家都有在用 Google Sheet 管自己的投資組合。
 
 但你有沒有遇過這個狀況：打開試算表，某幾格股價顯示 `#N/A` 或是根本不更新？
 
-台股用 `GOOGLEFINANCE` 就是會這樣。資料來源不穩定、有時候抓不到、有時候延遲，偶爾整個台股清單都壞掉。我自己也是在某次看股票看到一半、發現數字全都是空的，才決定——好，我要換個方法。
+我自己就遇過好幾次，有時候抓不到、有時候沒更新。最後是在某次看股票看到一半、發現數字全都是空的，才決定——好，我要換個方法。
 
 然後我叫 Claude Code 去幫我重新做一套。
 
@@ -31,13 +33,17 @@ description: "不用寫程式，用 Claude Code 接 FinMind API 自動抓台股�
 
 ## 為什麼 GOOGLEFINANCE 抓不到台股？
 
-`GOOGLEFINANCE` 對美股支援算不錯，但台股就是二等公民。常見的問題：
+**先看你的股票是上市還是上櫃。** 上市股票和上市 ETF，代號加上 `TPE:`（例如 `TPE:2330`）就抓得到；上櫃股票不管用哪種前綴，都是 `#N/A`。
 
-- **資料延遲**：有時候收盤好幾個小時了，價格還在更新前
-- **`#N/A` 錯誤**：找不到台灣的 ticker，尤其是上櫃股和小型股
-- **依賴 Google**：如果 Google Finance 服務有問題，你的試算表就全掛
+> 📌 **2026 年 12 月更正**：這一段原本寫得像是 `GOOGLEFINANCE` 對台股都不穩，講得太重了。我 10 月底重新實測，上市股、上市 ETF 的價格跟證交所收盤價一致，真正抓不到的是上櫃股。公式和上櫃股的解法整理在 [**GOOGLEFINANCE 台股教學**](/posts/googlefinance-taiwan-stock/)。
 
-既然台股資料要找專門的來源，那就找 **FinMind**。
+所以如果你只有幾檔上市股，一張 Google Sheet 其實就夠了。會想換成 API，通常是這幾個原因：
+
+- **有上櫃股**：`GOOGLEFINANCE` 查不到，要另外想辦法
+- **想要股價以外的資料**：三大法人、融資融券、月營收這些，`GOOGLEFINANCE` 都沒有
+- **想把資料留在自己電腦**：之後要叫 AI 分析、做回測，有本地檔案方便很多
+
+我自己後來要掃全市場、也要做回測，所以換成了 **FinMind**。
 
 ## 台股資料來源比較：FinMind 跟其他選項差在哪？
 
@@ -45,7 +51,7 @@ description: "不用寫程式，用 Claude Code 接 FinMind API 自動抓台股�
 
 | 來源 | 免費額度 | 資料即時性 | 易用性 | 適合誰 |
 |------|---------|-----------|--------|--------|
-| GOOGLEFINANCE | 無限 | 不穩、常 #N/A | ★★★★★ | 主要看美股的人 |
+| GOOGLEFINANCE | 免費 | 盤中會更新，上櫃股抓不到 | ★★★★★ | 看美股、台股上市股和 ETF 的人 |
 | FinMind | 600 req/hr | 收盤後 T+1 | ★★★★ | 個人投資者、寫腳本自動化 |
 | 證交所開放資料 | 無限 | T+1 | ★★ | 願意自己 parse CSV 的工程師 |
 | 永豐金 Shioaji | 開戶免費 | 即時 | ★★★ | 要做交易（不只是追蹤）的人 |
@@ -191,7 +197,7 @@ FinMind 的台股資料源自[**台灣證券交易所**](https://www.twse.com.tw
 
 | 比較項 | GOOGLEFINANCE | FinMind + Claude Code |
 |--------|---------------|----------------------|
-| 台股支援 | 不穩、常 #N/A | 完整 |
+| 台股支援 | 上市股、上市 ETF 可以，上櫃股 #N/A | 上市、上櫃、ETF 都有 |
 | 資料來源 | Google Finance（黑盒） | 證交所開放資料 |
 | 控制權 | 沒有 | 完全在自己手上 |
 | 客製化 | 很難 | 想加什麼功能就跟 Claude Code 講 |
@@ -214,7 +220,7 @@ FinMind 的台股資料源自[**台灣證券交易所**](https://www.twse.com.tw
 
 我不需要會 Python、不需要讀 API 文件、不需要設計資料庫結構——我只要知道我想要什麼。
 
-用 GOOGLEFINANCE 抓台股就像用膠帶黏東西，有時候黏得住、有時候不行。現在改用 FinMind 搭配 Claude Code，感覺是真的把一套工具建好了，而不是湊合著用。
+只追蹤幾檔上市股，[**GOOGLEFINANCE 就很夠用**](/posts/googlefinance-taiwan-stock/)，不用換。但如果你有上櫃股，或想要法人、營收這些資料，改用 FinMind 搭配 Claude Code，會有一種真的把一套工具建好了的感覺。
 
 如果你也有在追蹤台股，這套流程真的值得試試看。設定好之後，每天花不到一分鐘，資料就自動準備好了。
 
@@ -223,6 +229,7 @@ FinMind 的台股資料源自[**台灣證券交易所**](https://www.twse.com.tw
 延伸閱讀：
 * [**FinMind 是什麼？台股 API 免費額度、方案價格與 Python 教學**](/posts/finmind-taiwan-stock-api-guide/)
 * [**用 Claude Code 打造台股 AI Agent：盤前選股、盤中盯盤、訊號發 Telegram**](/posts/claude-code-stock-agent-monitor-alert/)（這篇的升級版）
+* [**AI 選股實測：我讓 AI 回測 140 個台股策略，只有 2 種活下來**](/posts/ai-stock-picking-taiwan-backtest/)（資料抓好之後，可以拿來驗證選股說法）
 * [**Claude 股票分析 Skill 推薦：國外最紅的 tradermonty，我把它改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)（一樣用 FinMind 當資料源）
 * [**用 Claude Code + Shioaji 打造自動下單機器人：我的台積電期貨網格實戰**](/posts/claude-code-shioaji-auto-trading-bot/)（再升級：自動下單）
 * [**網格交易回測：用台積電 6 年資料實測，99% 的月份有收入，卻輸給買進持有**](/posts/grid-trading-backtest-tsmc/)

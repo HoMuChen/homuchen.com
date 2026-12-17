@@ -57,6 +57,8 @@ description: "我電腦上固定跑著五隻本地 AI Agent：幫我記帳、盯
 
 如果你完全不想碰終端機，想用圖形介面的方式體驗這件事，我之前寫的 [**Claude Cowork — 當 AI 從聊天變成工作**](/posts/claude-cowork-ai-from-chat-to-work/) 是比較親民的入口。而這個系列要走的是 builder 路線：我們要自己動手，把一隻 agent 從零組起來。
 
+> 💡 這裡的「本地」指的是 **agent 跑在你自己的電腦上**，背後的模型還是用雲端的。如果你想連模型都在自己電腦跑，資料完全不出門，可以直接看我的實測：[**本地 AI Agent 實測：Ollama + pi，24GB 筆電能不能取代雲端**](/posts/local-ai-agent-ollama-pi/)。
+
 ## 為什麼是 2026？
 
 幾年前要做到「一隻會自己幹活的 agent」，你得自己接一堆 API、寫一堆膠水程式、處理一堆瑣碎的工程。門檻高到大部分人會直接放棄。
