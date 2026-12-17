@@ -344,7 +344,7 @@ skill 本身免費。tradermonty 是 MIT 開源，複製資料夾就能用；Cla
 
 ### 有支援台股的 Claude 股票 skill 嗎？
 
-我找了一圈，目前公開的股票 skill 幾乎都是美股，中文的則多半是 A 股、港股。台股要自己接資料，最常用的是 FinMind。這篇的台股版就是一個例子：用 FinMind 產生資料，沿用國外 skill 的分析邏輯。
+我找了一圈，目前公開的股票 skill 幾乎都是美股，中文的則多半是 A 股、港股。台股要自己接資料，最常用的是 FinMind。這篇的台股版就是一個例子：用 FinMind 產生資料，沿用國外 skill 的分析邏輯。如果你要看的是單一檔台股，不裝 skill 也可以，直接複製[**我研究 300 檔台股用的指令**](/posts/ai-stock-analysis-300-taiwan-stocks/)就能開始。
 
 ### 股票 skill 跟 MCP 差在哪？
 
@@ -371,6 +371,7 @@ MCP 是讓 AI 接上外部工具的「插座」，skill 是教 AI「怎麼把一
 延伸閱讀：
 
 * [**AI 選股實測：我讓 AI 回測 140 個台股策略，只有 2 種活下來**](/posts/ai-stock-picking-taiwan-backtest/)
+* [**AI 股票分析怎麼做？我用 Claude 研究 300 檔台股的流程與指令**](/posts/ai-stock-analysis-300-taiwan-stocks/)
 * [**用 Claude Code 打造台股 AI Agent：盤前自動選股、盤中盯盤、訊號到就發 Telegram**](/posts/claude-code-stock-agent-monitor-alert/)
 * [**用 Claude Code 建台股追蹤系統 — AI 幫你接 API、管持倉，你只要說你買了什麼**](/posts/claude-code-finmind-stock-tracking/)
 * [**AI 泡沫了嗎？我用三個比率追蹤 AI 資本支出（2026 Q3 財報實測）**](/posts/ai-bubble-capex-three-ratios/)

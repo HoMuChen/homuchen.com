@@ -231,6 +231,7 @@ FinMind 的台股資料源自[**台灣證券交易所**](https://www.twse.com.tw
 * [**用 Claude Code 打造台股 AI Agent：盤前選股、盤中盯盤、訊號發 Telegram**](/posts/claude-code-stock-agent-monitor-alert/)（這篇的升級版）
 * [**AI 選股實測：我讓 AI 回測 140 個台股策略，只有 2 種活下來**](/posts/ai-stock-picking-taiwan-backtest/)（資料抓好之後，可以拿來驗證選股說法）
 * [**Claude 股票分析 Skill 推薦：國外最紅的 tradermonty，我把它改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)（一樣用 FinMind 當資料源）
+* [**AI 股票分析怎麼做？我用 Claude 研究 300 檔台股的流程與指令**](/posts/ai-stock-analysis-300-taiwan-stocks/)（資料抓好之後，讓 AI 寫成個股研究報告）
 * [**用 Claude Code + Shioaji 打造自動下單機器人：我的台積電期貨網格實戰**](/posts/claude-code-shioaji-auto-trading-bot/)（再升級：自動下單）
 * [**網格交易回測：用台積電 6 年資料實測，99% 的月份有收入，卻輸給買進持有**](/posts/grid-trading-backtest-tsmc/)
 * [**自架 AI Agent 實戰：在自己電腦養一隻會自己開工的 AI 員工**](/posts/self-hosted-ai-agent/)

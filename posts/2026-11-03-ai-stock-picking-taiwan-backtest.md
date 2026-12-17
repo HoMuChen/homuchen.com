@@ -313,7 +313,7 @@ L4 = L3 且 營收大幅超出預期
 
 ### 可以直接問 ChatGPT 或 Claude 該買哪支股票嗎？
 
-可以問，但不要照做。聊天機器人沒有完整的歷史資料，也沒有辦法告訴你它的建議過去準不準。比較好的問法是：「這個選股規則，要怎麼驗證有沒有用？」
+可以問，但不要照做。聊天機器人沒有完整的歷史資料，也沒有辦法告訴你它的建議過去準不準。比較好的問法是：「這個選股規則，要怎麼驗證有沒有用？」如果是想了解單一公司，可以請它整理資料、列出看好和看壞的理由，流程和指令我寫在[**AI 股票分析怎麼做？**](/posts/ai-stock-analysis-300-taiwan-stocks/)。
 
 ### 不會寫程式也能做 AI 選股研究嗎？
 
@@ -350,6 +350,7 @@ AI 沒有讓我找到什麼神奇的公式，但它讓「驗證一個想法」�
 * [**用 Claude Code 建台股追蹤系統 — AI 幫你接 API、管持倉，你只要說你買了什麼**](/posts/claude-code-finmind-stock-tracking/)
 * [**FinMind 是什麼？台股 API 免費額度、方案價格與 Python 教學（2026 實測）**](/posts/finmind-taiwan-stock-api-guide/)
 * [**Claude 股票分析 Skill 推薦：國外最紅的 tradermonty，我把它改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)
+* [**AI 股票分析怎麼做？我用 Claude 研究 300 檔台股的流程與指令**](/posts/ai-stock-analysis-300-taiwan-stocks/)
 * [**網格交易回測：用台積電 6 年資料實測，99% 的月份有收入，卻輸給買進持有**](/posts/grid-trading-backtest-tsmc/)
 * [**AI 寫程式的 7 個坑：我用 Claude Code 寫自動交易程式，真實修過的 bug**](/posts/ai-coding-trading-bot-bugs/)
 * [**用 Claude Code + 永豐 Shioaji API 打造自動下單機器人：我的台積電期貨網格實戰**](/posts/claude-code-shioaji-auto-trading-bot/)

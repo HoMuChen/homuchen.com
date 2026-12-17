@@ -310,6 +310,7 @@ FinMind 是我目前覺得抓台股資料最省事的方式：資料整理好、
 * [**用 Claude Code 打造台股 AI Agent：盤前選股、盤中盯盤、訊號發 Telegram**](/posts/claude-code-stock-agent-monitor-alert/)
 * [**網格交易回測：用台積電 6 年資料實測**](/posts/grid-trading-backtest-tsmc/)（資料就是用 FinMind 抓的）
 * [**AI 選股實測：我讓 AI 回測 140 個台股策略，只有 2 種活下來**](/posts/ai-stock-picking-taiwan-backtest/)（一樣是 FinMind 的資料）
+* [**AI 股票分析怎麼做？我用 Claude 研究 300 檔台股的流程與指令**](/posts/ai-stock-analysis-300-taiwan-stocks/)（資料抓好之後，讓 AI 寫成個股研究報告）
 * [**用 Claude Code + Shioaji 打造自動下單機器人**](/posts/claude-code-shioaji-auto-trading-bot/)
 * [**Google Sheet 股票損益計算：自動更新最新股價**](/posts/google-sheet-stock-income-statement/)（還在用 GOOGLEFINANCE 的話）
 
