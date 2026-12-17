@@ -23,6 +23,7 @@ description: "Whisper 中文好用嗎？我用 Cloudflare Workers AI 的 Whisper
 * 讓 Whisper 中文變好用的 5 個設定
 * 最後讓 Claude 潤飾逐字稿，時間碼不能丟
 * 實際跑一場 40 分鐘的會議，花多少錢、多久
+* 錄音不想上傳雲端的話，怎麼在自己的電腦跑 Whisper（2026 年 12 月補上 Mac 實測）
 
 ## Whisper 是什麼？中文可以用嗎？
 
@@ -176,6 +177,94 @@ Whisper 轉出來的逐字稿是「一句一句」的，常常斷在奇怪的地
 
 **最便宜的反而是 Whisper，真正花錢的是後面的 Claude 潤飾。** 如果你只要粗略的逐字稿自己看，到第 5 個設定就夠了，幾乎零成本；如果要拿去給別人看、或讓 AI 再整理成會議記錄，潤飾這一步很值得。
 
+## 錄音不想上傳雲端？在自己的電腦跑 Whisper
+
+**可以，而且不用另外買顯卡。我在 24GB 的 MacBook Pro M5 上，用 whisper.cpp 跑 large-v3-turbo，一段 43 分鐘的錄音大約 2 分鐘轉完，記憶體最多用 2.7GB。**
+
+上面的做法要把錄音傳到 Cloudflare。如果錄的是客戶會議、薪資、病歷這類不能外流的內容，就適合在自己的電腦上跑：模型下載一次之後，斷網也能轉，也沒有每天的免費額度限制。
+
+### 安裝 whisper.cpp、下載模型（Mac）
+
+[whisper.cpp](https://github.com/ggml-org/whisper.cpp) 是 Whisper 的 C/C++ 版本，可以用到 Mac 的 GPU，也內建 VAD。先用 [Homebrew](https://brew.sh/) 安裝，再下載兩個模型：
+
+```bash
+brew install whisper-cpp ffmpeg
+
+mkdir -p ~/whisper-models && cd ~/whisper-models
+# 語音辨識模型，約 1.6GB
+curl -L -O https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin
+# VAD 模型，不到 1MB
+curl -L -O https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v6.2.0.bin
+```
+
+### 轉錄中文錄音
+
+切換到錄音檔所在的資料夾，先轉成 16kHz 單聲道的 wav，再交給 `whisper-cli`：
+
+```bash
+ffmpeg -i meeting.m4a -ar 16000 -ac 1 -c:a pcm_s16le meeting.wav
+
+whisper-cli \
+  -m ~/whisper-models/ggml-large-v3-turbo.bin \
+  -f meeting.wav -l zh \
+  --prompt "以下是台灣的會議錄音逐字稿，使用繁體中文。" \
+  --carry-initial-prompt \
+  --vad -vm ~/whisper-models/ggml-silero-v6.2.0.bin \
+  -otxt -osrt -of meeting
+```
+
+跑完會得到 `meeting.txt`（純文字）和 `meeting.srt`（有時間碼的字幕檔）。我測的 43 分鐘錄音是整段直接跑，沒有先切段。
+
+### 怎麼讓本機的 Whisper 直接輸出繁體？
+
+**用繁體中文寫提示詞、加上 `--carry-initial-prompt`，而且不要加 `-mc 0`。** 我拿兩段 43 分鐘的錄音比較，輸出的簡體比例是這樣（只計算簡繁寫法不同的字）：
+
+| 設定 | 收音乾淨的對談 | 已經破音的錄音 |
+|------|--------------|--------------|
+| 提示詞 + `-mc 0` | 97% | 57% |
+| 只有提示詞 | 1% | 51% |
+| **提示詞 + `--carry-initial-prompt`** | **1%** | **1%** |
+
+* **`-mc 0` 會讓提示詞失效。** 它是 whisper.cpp 用來關掉「參考前文」的參數，相當於前面 Cloudflare 設定的 `condition_on_previous_text: false`。Cloudflare 可以這樣設，搬到 whisper.cpp 卻會連提示詞一起關掉。
+* **`--carry-initial-prompt` 是保險。** 它讓每一段辨識都重新帶入提示詞。錄音乾淨時有沒有加差不多，錄音品質差的時候，沒加會在中途變回簡體。
+
+這組設定還會自己加上標點。最後還是可以過一次 OpenCC，把剩下的簡體字和中國用語換掉。
+
+### 五種本機做法實測
+
+我拿一段 43 分鐘、收音乾淨的公開 Podcast 對談，每次只跑一種做法：
+
+| 做法 | 時間 | 記憶體峰值 | 簡體比例 | 結果 |
+|------|------|-----------|---------|------|
+| **whisper.cpp turbo**（上面的指令） | 115～143 秒 | 2.7GB | 1% | **正常，有標點** |
+| mlx-whisper turbo，只設定語言 | 84 秒 | 5.9GB | — | **壞掉，大半都在重複「美女」** |
+| mlx-whisper turbo，加提示詞、關掉前文參考 | 80 秒 | 5.1GB | 92% | 正常，要再轉繁體 |
+| mlx-whisper large-v3，用 Python 呼叫，其他設定同上 | 287 秒 | 7.5GB | 2% | 正常，有個人名只有它聽對 |
+| faster-whisper turbo（只用 CPU） | 602 秒 | 5.5GB | 98% | 正常，要再轉繁體 |
+
+*測試日期 2026 年 12 月 17 日，MacBook Pro M5、24GB。whisper.cpp 跑了兩次，其他各一次，當作大概的量級就好。*
+
+幾個心得：
+
+* **[mlx-whisper](https://pypi.org/project/mlx-whisper/) 最快，但指令版要小心。** Whisper 原本有一個保護：發現自己一直重複，就換個參數重試。mlx-whisper 的指令版沒有打開這個保護，所以會整段卡在同一個詞。用 Python 呼叫 `mlx_whisper.transcribe()` 則是預設打開的。
+* **large-v3 慢了一倍以上，準確度不一定值得。** 錄音裡提到黃仁勳，五種做法只有 large-v3 聽對，whisper.cpp 的 turbo 聽成「華文迅」。但來賓的公司名，每一種做法都有聽錯的時候。專有名詞還是要自己核對。
+* **錄音品質還是最重要。** 上面那段破音的錄音（公開的立法院質詢），用推薦的 whisper.cpp 設定跑，還是出現了約 17 秒的重複句。
+
+**不是 Mac 怎麼辦？** 有 NVIDIA 顯卡的話，可以看 [faster-whisper](https://github.com/SYSTRAN/faster-whisper)，它也有 `vad_filter`、`initial_prompt` 這些設定。我只在 Mac 上用 CPU 跑過它，NVIDIA 上的速度沒有測。
+
+### 本機還是 Cloudflare？
+
+| 你的情況 | 建議 |
+|---------|------|
+| 錄音不能離開電腦 | **本機** |
+| 一天要轉超過 3.5 小時，又不想付費 | **本機** |
+| 想在手機上傳、讓伺服器自動處理 | **Cloudflare** |
+| 電腦比較舊，或不想裝東西 | **Cloudflare** |
+
+像我自己的 AI 助理，是手機錄完上傳、由伺服器自動處理，用的就是 Cloudflare。
+
+要特別注意：**在本機轉錄，不代表整個流程都在本機。** 如果接著把逐字稿貼給 Claude 潤飾，內容還是會上雲端。真的不能外流的話，這一步就要自己校對，或交給本地模型。我測過用 Ollama 在同一台 MacBook 跑本地模型，哪些工作做得到、哪些還不行，寫在[**本地 AI Agent 實測**](/posts/local-ai-agent-ollama-pi/)；不過用本地模型潤飾逐字稿，我還沒有測過。
+
 ## 什麼情況不適合用 Whisper？
 
 - **很需要標出說話者**：Whisper 做不到。可以考慮 OpenAI 的 `gpt-4o-transcribe-diarize`，或雅婷這類有說話者分辨的服務。
@@ -190,11 +279,15 @@ Whisper 沒有分「中文版」，同一個模型就支援中文在內的近百
 
 ### Whisper 是免費的嗎？
 
-模型本身是開源的，可以免費下載到自己電腦上跑，但需要不錯的顯卡才跑得快。不想自己架的話，用 API 最方便：Cloudflare 免費方案每天約 214 分鐘不用錢，超過再依用量計費。
+是。模型本身是開源的，可以免費下載到自己的電腦上跑，沒有用量限制。不想自己裝的話，用 API 最方便：Cloudflare 免費方案每天約 214 分鐘不用錢，付費方案超過的部分再依用量計費。
+
+### Whisper 要怎麼下載、安裝？需要顯卡嗎？
+
+Mac 用 `brew install whisper-cpp` 安裝，再下載約 1.6GB 的 large-v3-turbo 模型就能跑，不用另外買顯卡。我的 MacBook Pro M5 轉 43 分鐘的錄音大約 2 分鐘。只用 CPU 也跑得動，但慢很多：同一台電腦用 faster-whisper 跑 CPU，要 10 分鐘。
 
 ### Whisper 中文輸出是簡體怎麼辦？
 
-兩招一起用：`initial_prompt` 用繁體中文寫，引導它輸出繁體；最後再用 OpenCC 的 `cn` → `twp` 轉成台灣繁體和台灣慣用詞，確保萬無一失。
+兩招一起用：`initial_prompt` 用繁體中文寫，引導它輸出繁體；最後再用 OpenCC 的 `cn` → `twp` 轉成台灣繁體和台灣慣用詞。在自己電腦上用 whisper.cpp 的話，提示詞要搭配 `--carry-initial-prompt`，而且不要加 `-mc 0`，我實測兩段錄音的簡體比例都只剩 1%。
 
 ### Whisper 可以分辨說話者嗎？
 
@@ -213,6 +306,7 @@ Whisper 沒有分「中文版」，同一個模型就支援中文在內的近百
 延伸閱讀：
 
 * [**我用 Claude Code 一天做出自己的 AI 助理：LINE、Gmail、會議錄音全收進來**](/posts/claude-code-ai-assistant-one-day/)（這篇的完整系統）
+* [**本地 AI Agent 實測：Ollama + pi 在 24GB MacBook 能取代雲端嗎？**](/posts/local-ai-agent-ollama-pi/)
 * [**MCP / Tools / Skills：AI Agent 的三種能力擴充**](/posts/mcp-tools-skills/)
 
 ---

@@ -65,3 +65,10 @@
 |---|---|---|---|---|
 | AI 研究 300 檔台股 | 部落格 | 已發布（2026-12-17） | `posts/2026-12-17-ai-stock-analysis-300-taiwan-stocks.md` | https://homuchen.com/posts/ai-stock-analysis-300-taiwan-stocks/ |
 | llm wiki 舊文更新 | 部落格更新 | 不改（2026-12-17 使用者決定） | `posts/2026-05-27-llm-maintained-personal-wiki.md` | — |
+
+## 附記：Whisper 文補強（2026-12-17）
+
+- 狀態：本機段落已寫進 `posts/2026-10-27-whisper-chinese-cloudflare-transcription.md`，並與 `local-ai-agent-ollama-pi` 互相連結；**2026-12-17 已更新到 Ghost**。title 等 12/23 核心更新結束後再評估
+- 目標字：`openai whisper`、`whisper 語音轉文字`、`whisper.cpp`、`faster-whisper`、`whisper 下載`；不追「whisper 中文」（搜尋結果多為英文字典）
+- 實測原始輸出：`~/.cache/homuchen-whisper/`（未進 repo）
+- 候選 4（AI 會議記錄）若要寫：鎖定不寫程式的人，從逐字稿到待辦的指令與範本，轉錄部分連到 Whisper 文
