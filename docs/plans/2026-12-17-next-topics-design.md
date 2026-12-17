@@ -64,4 +64,4 @@
 | 產出 | 類型 | 狀態 | 檔案路徑 | 發布連結 |
 |---|---|---|---|---|
 | AI 研究 300 檔台股 | 部落格 | 已發布（2026-12-17） | `posts/2026-12-17-ai-stock-analysis-300-taiwan-stocks.md` | https://homuchen.com/posts/ai-stock-analysis-300-taiwan-stocks/ |
-| llm wiki 舊文更新 | 部落格更新 | 已確認；改稿先備好，12/23 核心更新結束後發布 | `posts/2026-05-27-llm-maintained-personal-wiki.md` | — |
+| llm wiki 舊文更新 | 部落格更新 | 不改（2026-12-17 使用者決定） | `posts/2026-05-27-llm-maintained-personal-wiki.md` | — |
