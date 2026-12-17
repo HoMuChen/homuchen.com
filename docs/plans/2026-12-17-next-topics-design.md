@@ -56,12 +56,12 @@
   - 補上：五個錯誤案例加股票代號與查證方式（均豪附財報連結）；FAQ 標題改成涵蓋「股票 AI 分析工具」；「每一條規則背後都有一個錯誤」說得太滿，已改
   - 有意識不補：跨模型比較（沒有測）、整份報告（含價位判斷）、美股用法（沒有測）、FAQPage schema（文章模板沒有，要改主題，另外評估）
   - SERP（Ahrefs 台灣「ai股票分析」，150/月、KD 0）：前段多是 App、影片、GitHub 與簡中文章，繁中實作文少
-- **發布後**：從 tradermonty、AI 選股、FinMind、claude-code-finmind-stock-tracking 四篇補內鏈（6/4 股票 agent 文依使用者決定不動）。
+- **發布後（已完成）**：從 tradermonty、AI 選股、FinMind、claude-code-finmind-stock-tracking 四篇補內鏈（6/4 股票 agent 文依使用者決定不動）。
 - **邊界**：不寫本金、實盤績效與實盤設定；不寫哪個因子策略是實盤；不給個股價位與買賣建議；不提 6/4 舊策略。
 
 ## 五、狀態
 
 | 產出 | 類型 | 狀態 | 檔案路徑 | 發布連結 |
 |---|---|---|---|---|
-| AI 研究 300 檔台股 | 部落格 | 已核准，發布中 | `posts/2026-12-17-ai-stock-analysis-300-taiwan-stocks.md` | — |
+| AI 研究 300 檔台股 | 部落格 | 已發布（2026-12-17） | `posts/2026-12-17-ai-stock-analysis-300-taiwan-stocks.md` | https://homuchen.com/posts/ai-stock-analysis-300-taiwan-stocks/ |
 | llm wiki 舊文更新 | 部落格更新 | 已確認；改稿先備好，12/23 核心更新結束後發布 | `posts/2026-05-27-llm-maintained-personal-wiki.md` | — |
