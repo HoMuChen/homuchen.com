@@ -6,7 +6,7 @@ source_post: /posts/what-is-backtesting/
 idea: 不會寫程式也能用 Claude Code＋FinMind 回測台股：一段可照抄的回測指令，重點是先確認規則再跑、結果太好先抽查
 topic: claude code
 tags: [回測, Claude Code, FinMind]
-status: draft
+status: approved
 threads_url:
 ---
 
@@ -41,6 +41,8 @@ FinMind 給台股資料，Claude Code 寫程式、跑程式、整理結果。
 ---
 
 如果策略有選股（例如每月買殖利率最高的 20 檔），再加一條：「股票池要包含後來下市的股票」，不然會掉進倖存者偏差。
+
+還原股價要 FinMind 付費方案；用免費版的話，叫 AI 改抓一般股價，再自己把配息加回去。
 
 AI 只會照你的規則算，不會主動告訴你規則有沒有作弊，規矩要自己定。
 

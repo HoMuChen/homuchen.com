@@ -6,7 +6,7 @@ source_post: /posts/what-is-backtesting/
 idea: 回測出勝率 84% 的台積電策略，拆開看短線子策略每筆毛賺 0.28%、成本 0.585%，扣完每筆虧 0.3%；勝率高不等於有賺
 topic: 台股
 tags: [回測, 台股, 交易成本]
-status: draft
+status: approved
 threads_url:
 ---
 
