@@ -1,12 +1,14 @@
 ---
-title: "Agent Instruction：怎麼寫 AI Agent 的「憲法」 — 自架 AI Agent 實戰（二）"
+title: "AGENTS.md 範例與寫法：怎麼寫 AI Agent 的「憲法」（附可複製範本）"
 date: 2026-06-10
 author: HoMuChen
 category: AI
 tags: [AI Agent, Agent Instruction, CLAUDE.md, AGENTS.md, Claude Code]
 image: https://storage.googleapis.com/homuchen.com/images/agent-instruction-claude-md-0.jpg
-description: "AI Agent 靠不靠譜，九成看你給它的 instruction 寫得好不好。這篇用我天天在跑的股票 agent 當例子，帶你看好 vs 壞的指令差在哪、一份好 instruction 該有的角色/能力/邊界/輸出/範例五塊，CLAUDE.md 與 AGENTS.md 怎麼擺，以及三個最常見的寫壞陷阱。自架 AI Agent 實戰 #2。"
+description: "AGENTS.md 怎麼寫？附兩份可以直接複製的範本：寫程式的專案、不寫程式的 AI 助理。用我天天在跑的股票 agent 當例子，講好 vs 壞的指令差在哪、該有的五塊骨架、CLAUDE.md 與 AGENTS.md 怎麼擺，還有三個常見陷阱。"
 ---
+
+> **AGENTS.md 是什麼？** 它是放在專案資料夾裡、寫給 AI agent 看的指令檔，告訴它這個專案怎麼跑、有哪些規則、什麼事不能做。Codex、Cursor、GitHub Copilot 都會讀，Claude Code 新版也支援。**只想找範本的話，直接往下拉到「AGENTS.md 範例」那一段，有兩份可以整份複製。**
 
 我那隻盯台股的 agent，剛開始有一陣子很「白目」。
 
@@ -23,6 +25,7 @@ description: "AI Agent 靠不靠譜，九成看你給它的 instruction 寫得�
 * 為什麼 instruction 是你給 agent 最重要的一份檔案
 * 好的 instruction vs 壞的 instruction，差在哪（直接對比給你看）
 * 一份好指令該有的五塊：角色、能力、邊界、輸出、範例
+* `AGENTS.md` 範例：兩份可以直接複製的範本
 * `CLAUDE.md` 與 `AGENTS.md`：實務上指令到底放在哪
 * 我那隻股票 agent 的指令長怎樣（真的貼給你看）
 * 最常見的三個寫壞陷阱，幫你先踩過
@@ -41,7 +44,7 @@ description: "AI Agent 靠不靠譜，九成看你給它的 instruction 寫得�
 
 > 同一個模型，餵不同的 instruction，會變成完全不同的兩隻 agent。一隻可能謹慎、會主動回報、講話有條理；另一隻可能暴衝、亂吵你、答非所問。**差別不在模型多強，在那份憲法寫得好不好。**
 
-這也是為什麼我會說它是 Context 這一層的地基。在 [**系列總論**](/posts/self-hosted-ai-agent/) 裡我提過，Context 分成兩塊：**instruction（規則）** 和 **memory（記憶）**。記憶是它「累積了什麼」，而 instruction 是它「打從一開始就該遵守的什麼」。記憶會變，憲法不太動——這就是兩者的分工。（memory 那塊我們留到[下一篇](/posts/self-hosted-ai-agent/)細講。）
+這也是為什麼我會說它是 Context 這一層的地基。在 [**系列總論**](/posts/self-hosted-ai-agent/) 裡我提過，Context 分成兩塊：**instruction（規則）** 和 **memory（記憶）**。記憶是它「累積了什麼」，而 instruction 是它「打從一開始就該遵守的什麼」。記憶會變，憲法不太動——這就是兩者的分工。（memory 那塊我們留到[下一篇](/posts/ai-agent-memory-file-system/)細講。）
 
 ## 好的 instruction vs 壞的 instruction
 
@@ -110,6 +113,88 @@ description: "AI Agent 靠不靠譜，九成看你給它的 instruction 寫得�
 
 你不一定五塊都要寫滿，但每次寫 instruction 前在心裡過一遍這五塊，你會發現自己漏掉的通常就是邊界跟範例——而那兩塊正是 agent 最容易出包的地方。
 
+## AGENTS.md 範例：兩份可以直接複製的範本
+
+把上面的五塊放進檔案裡，大概就是下面這樣。**整份複製，把【 】裡的字換成你自己的，存成 `AGENTS.md` 放在專案最外層**，就能用了。
+
+### 範本一：寫程式的專案
+
+```markdown
+# AGENTS.md
+
+## 專案說明
+這是【一句話：做什麼、給誰用】，用【Next.js + TypeScript + PostgreSQL】寫的。
+
+## 資料夾
+- `src/app/`：頁面
+- `src/lib/`：共用的程式
+- `tests/`：測試
+
+## 常用指令
+- 安裝：`【pnpm install】`
+- 啟動：`【pnpm dev】`
+- 測試：`【pnpm test】`
+- 檢查格式：`【pnpm lint】`
+
+## 寫程式的規則
+- 沿用專案現有的寫法，不要自己換框架
+- 要新增套件，先問我
+- 改了功能，就要補或更新測試
+
+## 不要做的事
+- 不要讀取或修改 `.env`，也不要把金鑰寫進程式碼
+- 不要直接 push 到 `main`
+- 不要刪除資料；要改資料庫結構，先問我
+
+## 做完之前
+1. 跑測試和格式檢查，兩個都要過
+2. 告訴我：改了哪些檔案、為什麼這樣改、還有什麼沒處理
+```
+
+### 範本二：不寫程式的 AI 助理
+
+整理資料、寫報告、盯數字這類 agent，用這份比較適合：
+
+```markdown
+# AGENTS.md
+
+## 角色
+你是我的【每週業績報告】助理。個性謹慎，不確定就說不確定。
+
+## 工作範圍
+- 讀 `data/` 裡最新的檔案，整理成一份報告
+- 報告存到 `reports/`，檔名用 `YYYY-MM-DD.md`
+
+## 不要做的事
+- 不要修改 `data/` 裡的原始檔案
+- 不要自己補數字；缺資料就寫「缺資料」
+- 不要把內容寄出去或貼到外部網站
+
+## 輸出格式
+1. 一句話結論
+2. 三個重點，每個都附數字和來源檔名
+3. 需要我決定的事
+
+## 範例
+結論：本週業績【120 萬】，比上週多【8%】。
+重點：【北區】成長最多，多了【6 萬】（`data/2026-12-14.csv`）
+需要你決定：【南區的資料少一天，要不要等補齊再發？】
+```
+
+### 不想自己填？叫 AI 先寫草稿
+
+在專案資料夾裡打開你的 agent，貼這段給它：
+
+```
+讀一下這個專案，幫我寫一份 AGENTS.md，包含：專案說明、資料夾、
+常用指令、寫程式的規則、不要做的事、做完之前要檢查什麼。
+指令要從專案的設定檔裡找，不要用猜的。不確定的地方列出來問我。
+```
+
+草稿出來之後，重點看兩塊：**指令是不是真的能跑**，還有**「不要做的事」有沒有漏**。這兩塊 AI 最難替你決定。
+
+> 提醒一下：`AGENTS.md` 是寫給 agent 的守則，不是真的把門鎖起來。刪資料、動正式環境這種出錯會很慘的事，還是要靠工具本身的權限設定去擋。
+
 ## CLAUDE.md 與 AGENTS.md：指令實務上放哪
 
 講完「怎麼寫」，來講「寫在哪」。
@@ -122,12 +207,14 @@ description: "AI Agent 靠不靠譜，九成看你給它的 instruction 寫得�
 
 | 維度 | `CLAUDE.md` | `AGENTS.md` |
 |------|-------------|-------------|
-| **誰會讀** | Claude Code | 跨工具（Codex / Cursor / Copilot…） |
+| **誰會讀** | Claude Code | 跨工具（Codex / Cursor / Copilot…），Claude Code 新版也會讀 |
 | **本質** | Claude Code 的約定 | 開放標準 |
 | **格式** | 純 Markdown | 純 Markdown |
 | **適合誰** | 只用 Claude Code | 會在多個 agent 工具間切換 |
 
-> 簡單記：**`CLAUDE.md` 是 Claude Code 的指令檔，`AGENTS.md` 是跨工具的通用指令檔。** 很多人的做法是主力寫 `AGENTS.md`，再讓 `CLAUDE.md` 一行 import 過去，一份指令兩邊共用。
+> 簡單記：**`CLAUDE.md` 是 Claude Code 的指令檔，`AGENTS.md` 是跨工具的通用指令檔。** 想要一份指令兩邊共用，就主力寫 `AGENTS.md`。
+
+> 📌 **2026 年 12 月更新**：Claude Code 從 v2.1.277 開始可以直接讀 `AGENTS.md`，但有個地方要注意：**專案裡同時有 `CLAUDE.md` 和 `AGENTS.md` 時，它預設只讀 `CLAUDE.md`。** 兩個檔案都要留的話，在 `CLAUDE.md` 裡加一行 `@AGENTS.md`，就會一起讀進去（[**官方說明**](https://code.claude.com/docs/en/memory#agents-md)）。
 
 實務上還有兩個層級要分清楚：
 
@@ -163,7 +250,7 @@ description: "AI Agent 靠不靠譜，九成看你給它的 instruction 寫得�
 （固定欄位 + 一個範例，跟前面那段一樣）
 ```
 
-你會發現它幾乎就是前面那五塊骨架的實體化。而且有意思的是：**這份指令裡藏著後面幾層的線索**——「寫進 data/ 底下對應的檔案」「每次只讀需要的」其實在講[記憶（memory）](/posts/self-hosted-ai-agent/)的設計，「走 FinMind」在講[能力（MCP/工具）](/posts/self-hosted-ai-agent/)，「傳 Telegram」在講[溝通（channel）](/posts/ai-agent-channels-telegram-line/)。
+你會發現它幾乎就是前面那五塊骨架的實體化。而且有意思的是：**這份指令裡藏著後面幾層的線索**——「寫進 data/ 底下對應的檔案」「每次只讀需要的」其實在講[記憶（memory）](/posts/ai-agent-memory-file-system/)的設計，「走 FinMind」在講[能力（MCP/工具）](/posts/mcp-tools-skills/)，「傳 Telegram」在講[溝通（channel）](/posts/ai-agent-channels-telegram-line/)。
 
 > instruction 是那份把四層綁在一起的總綱。它不只說「你是誰」，還告訴 agent「你的記憶放哪、你能用什麼工具、做完要回報到哪」。難怪我說它是地基。
 
@@ -173,7 +260,7 @@ description: "AI Agent 靠不靠譜，九成看你給它的 instruction 寫得�
 
 **陷阱一：太模糊。** 「幫我好好分析」「重要的再說」——這種話對人類同事都嫌空了，何況 agent。**凡是出現「好好」「適當」「重要的」這種形容詞，都要停下來問自己：具體是什麼？** 把它換成可以判斷的條件（漲跌幅 5%、20 日均量 2 倍）。
 
-**陷阱二：塞太多。** 跟太模糊相反，有些人把 instruction 寫成幾千字的長篇大論，什麼都想交代。問題是 agent 每次讀 instruction 都要花 token，**指令越肥，留給它真正幹活的空間越少**，而且重點會被淹沒。原則是：只寫「它猜不到、或會猜錯」的東西，顯而易見的就別囉嗦。這跟我們下一篇要講的[漸進式揭露](/posts/self-hosted-ai-agent/)是同一個精神——核心守則放主檔，細節另外開檔讓它需要時再讀。
+**陷阱二：塞太多。** 跟太模糊相反，有些人把 instruction 寫成幾千字的長篇大論，什麼都想交代。問題是 agent 每次讀 instruction 都要花 token，**指令越肥，留給它真正幹活的空間越少**，而且重點會被淹沒。原則是：只寫「它猜不到、或會猜錯」的東西，顯而易見的就別囉嗦。這跟我們下一篇要講的[漸進式揭露](/posts/ai-agent-memory-file-system/)是同一個精神——核心守則放主檔，細節另外開檔讓它需要時再讀。
 
 **陷阱三：沒有範例、沒有邊界。** 前面講過了，但值得再強調一次，因為這是最多人漏的兩塊。**沒範例，它的輸出格式天天在飄;沒邊界，它遲早做出你嚇一跳的事。** 寫完 instruction 後回頭檢查：我有給它一個照抄的樣本嗎？我有畫出紅線嗎？
 
@@ -199,11 +286,19 @@ description: "AI Agent 靠不靠譜，九成看你給它的 instruction 寫得�
 
 ### CLAUDE.md 和 AGENTS.md 我該用哪個？
 
-看你用什麼工具。**只用 Claude Code → 寫 `CLAUDE.md` 就好;會在多個工具間切換（Claude Code、Codex、Cursor）→ 主力寫 `AGENTS.md`（跨工具通用），再讓 `CLAUDE.md` import 過去。** 兩者格式都是純 Markdown，沒有魔法，重點永遠是裡面的內容寫得夠不夠具體。如果還不熟 Markdown 語法，可以先看 [**Markdown 語法教學：Markdown 是什麼？常用語法速查表**](/posts/markdown-tutorial/)。
+看你用什麼工具。**只用 Claude Code → 寫 `CLAUDE.md` 就好;會在多個工具間切換（Claude Code、Codex、Cursor）→ 寫 `AGENTS.md`。** 新版 Claude Code 在沒有 `CLAUDE.md` 的專案裡會直接讀 `AGENTS.md`；兩個都有的話，在 `CLAUDE.md` 加一行 `@AGENTS.md`。 兩者格式都是純 Markdown，沒有魔法，重點永遠是裡面的內容寫得夠不夠具體。如果還不熟 Markdown 語法，可以先看 [**Markdown 語法教學：Markdown 是什麼？常用語法速查表**](/posts/markdown-tutorial/)。
+
+### AGENTS.md 要放在哪裡？
+
+放在專案的最外層資料夾。專案很大的話，子資料夾裡也可以各放一份，**離檔案最近的那份優先**。想讓 Codex 在每個專案都遵守的習慣，放在 `~/.codex/AGENTS.md`。
+
+### 檔名是 AGENTS.md 還是 agent.md？
+
+是 **`AGENTS.md`**，有 S、前面全部大寫。打成 `agent.md`，工具就不會自動讀到。
 
 ### instruction 要寫多長才夠？
 
-沒有標準字數，原則是「**只寫它猜不到的**」。顯而易見的事（像「請用繁體中文」如果你已設全域）不用重複;會猜錯、有風險、有特定格式要求的，一定要寫。寧可短而精準，也不要長而模糊——肥大的指令反而會稀釋重點、吃掉 token。
+沒有標準字數，Claude Code 官方的建議是一份檔案控制在 200 行以內。原則是「**只寫它猜不到的**」。顯而易見的事（像「請用繁體中文」如果你已設全域）不用重複;會猜錯、有風險、有特定格式要求的，一定要寫。寧可短而精準，也不要長而模糊——肥大的指令反而會稀釋重點、吃掉 token。
 
 ### 一定要會寫程式才能寫 instruction 嗎？
 

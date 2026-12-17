@@ -113,10 +113,24 @@ def parse_post(filepath: str):
 # ── Markdown to HTML ────────────────────────────────────────────────────────
 
 def preprocess_markdown(md: str) -> str:
-    """Add blank line before list items that follow a non-list, non-blank line."""
+    """Add blank line before list items that follow a non-list, non-blank line.
+
+    程式碼區塊（``` 或 ~~~）裡的內容原樣保留，不補空行。
+    """
     lines = md.split("\n")
     result = []
+    fence = None  # 目前所在的 fence，例如 "```"
     for i, line in enumerate(lines):
+        m = re.match(r"^\s*(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if m and m[1][0] == fence[0] and len(m[1]) >= len(fence) and not m[2].strip():
+                fence = None
+            result.append(line)
+            continue
+        if m:
+            fence = m[1]
+            result.append(line)
+            continue
         if i > 0 and re.match(r"^[\*\-\+] ", line):
             prev = lines[i - 1].strip()
             if prev and not re.match(r"^[\*\-\+] ", lines[i - 1]) and not re.match(r"^\d+\. ", lines[i - 1]):
@@ -134,6 +148,9 @@ def md_to_html(md_text: str) -> str:
     return markdown.markdown(md_text, extensions=["tables", "fenced_code"])
 
 # ── HTML to Lexical JSON ───────────────────────────────────────────────────
+
+VOID_TAGS = {"br", "hr", "img", "input", "wbr"}  # 沒有結束標籤的 HTML 元素
+
 
 class LexicalConverter(HTMLParser):
     """Convert HTML to Ghost Lexical JSON nodes."""
@@ -153,6 +170,14 @@ class LexicalConverter(HTMLParser):
         if self.stack:
             self._flush_text()
         self.stack.append((tag, dict(attrs), []))
+        if tag in VOID_TAGS:
+            # `<br>` 不會有 `</br>`，不立刻收掉的話後面的內容會全部被吃進去
+            self.handle_endtag(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID_TAGS:
+            self.handle_endtag(tag)
 
     def handle_endtag(self, tag):
         if not self.stack:
@@ -490,7 +515,10 @@ class LexicalConverter(HTMLParser):
                     attr_str = ""
                     for k, v in attrs.items():
                         attr_str += f' {k}="{v}"'
-                    parts.append(f"<{tag}{attr_str}>{self._children_to_html(inner)}</{tag}>")
+                    if tag in VOID_TAGS:
+                        parts.append(f"<{tag}{attr_str}>")
+                    else:
+                        parts.append(f"<{tag}{attr_str}>{self._children_to_html(inner)}</{tag}>")
         return "".join(parts)
 
 
