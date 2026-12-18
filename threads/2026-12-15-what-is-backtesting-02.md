@@ -6,8 +6,9 @@ source_post: /posts/what-is-backtesting/
 idea: 外匯課程主打跟著 COT 持倉報告做，同一週方向一致 64.2%，下一週只剩 50.4%；報告週二統計、週五才公布，是前視偏差
 topic: AI觀察
 tags: [回測, 前視偏差, COT]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhFbi30mU1p
+published_at: 2026-12-18T17:27:44+08:00
 ---
 
 64.2% 對上 50.4%。
