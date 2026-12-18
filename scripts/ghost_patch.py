@@ -220,7 +220,8 @@ def patch(lexical_json, old_body, new_body, ghost_html=""):
             continue
         if tag == "insert" or (not old_l and new_l):
             anchor, _ = prev_nonempty(a, i1)
-            block = "\n".join(new_l)
+            # 保留中間的空行：表格、程式碼區塊、相鄰段落都靠空行分開
+            block = "\n".join(b[j1:j2]).strip("\n")
             if all(is_item(l) for l in new_l) and anchor and is_item(anchor):
                 for l in new_l:
                     added.append(insert_item(root, anchor, l))
