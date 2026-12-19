@@ -6,8 +6,9 @@ source_post: /posts/what-is-backtesting/
 idea: 資料本身有錯：減資復牌看起來一天暴漲 +133%、int32 溢位讓台積電 19 天市值只剩 1/12；最可怕的是讓結果變好看的 bug
 topic: 台股
 tags: [回測, 資料品質, 台股]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhHMqRsmQlY
+published_at: 2026-12-19T09:56:19+08:00
 ---
 
 抽查台股資料，發現有股票一天漲了 133%😱
