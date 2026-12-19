@@ -6,8 +6,9 @@ source_post: /posts/what-is-backtesting/
 idea: 外資連賣 5 天且賣超創 3 年極端時做多，開發期勝率 80% vs 隨便買 68%，換到 2020–2023 變 58% vs 69%；過度擬合，門檻要事先寫好
 topic: 台股
 tags: [回測, 過度擬合, 外資]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhIKlOZGTDv
+published_at: 2026-12-19T18:57:14+08:00
 ---
 
 「外資連賣 5 天、賣超金額創 3 年極端，就進場做多。」
