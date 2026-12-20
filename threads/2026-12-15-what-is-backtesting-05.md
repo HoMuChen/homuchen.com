@@ -6,8 +6,9 @@ source_post: /posts/what-is-backtesting/
 idea: 不會寫程式也能用 Claude Code＋FinMind 回測台股：一段可照抄的回測指令，重點是先確認規則再跑、結果太好先抽查
 topic: claude code
 tags: [回測, Claude Code, FinMind]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhJsMN4k2fV
+published_at: 2026-12-20T09:10:32+08:00
 ---
 
 不會寫程式，也能叫 AI 回測台股。
