@@ -90,6 +90,7 @@ date: YYYY-MM-DD
 type: single                    # single = 單則貼文；thread = 串文
 source: standalone              # standalone = 原創；repurposed = 改寫自部落格
 source_post: /posts/{slug}/     # 當 source 為 repurposed 時填寫
+related_post: /posts/{slug}/    # standalone 參考某篇文章時填（選填；不要填 source_post）
 tags: [tag1, tag2]
 status: draft                   # draft / published
 threads_url:                    # 發布後填入

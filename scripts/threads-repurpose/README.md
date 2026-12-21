@@ -23,6 +23,7 @@ systemd timer（每天兩次：早上 09:00–10:00、晚上 17:00–19:00，台
 - outbox 連不上、或 outbox 還在自動重試 → 維持 `approved`，下次排程用同一個 idempotency key 再問一次，不會發兩次。
 - 要不要先核准由 outbox 金鑰 `threads-repurpose` 的政策決定。現在是 `threads:homuchen.build.ai` auto（審稿已經在 git 裡把 draft 改成 approved 做過了）；想發之前再到 Telegram 按一次，就把政策改成 approve。
 - 審稿：把想發的檔案 `status: draft` 改成 `approved`（可以先改內文）並 push；不要的改成 `rejected`（不要刪檔，刪了那篇文章會被當成沒改寫過）。
+- 原創貼文（`source: standalone`）也可以排進來：檔名 `threads/{date}-{slug}-{nn}.md`，`source_post` 留空，參考的文章放 `related_post`（才不會讓那篇被當成已改寫）。同一批照檔名順序發，和其他文章交錯。
 - log：`journalctl -u threads-repurpose`；Claude 的完整輸出在 `~/.local/state/threads-repurpose/claude-*.json`。
 
 ## 安裝（root）
