@@ -6,8 +6,9 @@ source_post:
 idea: 誠懇版 vibe coding 收尾：用 AI 做到六成卡住，後四成是金鑰、資料庫權限、備份、維護；想知道不寫程式的人實際卡在哪
 topic: Vibe Coding
 tags: [合作, Vibe Coding, 資安]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhPryfkGWpU
+published_at: 2026-12-22T17:02:04+08:00
 ---
 
 用 AI 把系統做到六成，然後卡住了。
