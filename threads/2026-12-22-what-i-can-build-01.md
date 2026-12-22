@@ -6,8 +6,9 @@ source_post:
 idea: 誠懇版自我介紹：寫了 10 年程式、很會做系統，但不懂各產業每天怎麼運作；想聽大家最重複的那件事
 topic: AI Agent
 tags: [合作, 自動化, 客製化系統]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhO6mMgGeQ8
+published_at: 2026-12-22T09:52:23+08:00
 ---
 
 我寫了 10 年程式，做系統我很有把握。
