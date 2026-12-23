@@ -7,8 +7,9 @@ related_post: /posts/claude-code-ai-assistant-one-day/
 idea: 誠懇版 AI 助理：我只解決了自己的工作散落問題（LINE、Gmail、會議 → 待辦、期限、金額，月約 5 美元），好奇別的行業散在哪
 topic: AI Agent
 tags: [合作, AI 助理, 自動化]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhRbnYpE4D0
+published_at: 2026-12-23T09:19:22+08:00
 ---
 
 客戶在 LINE 講、合約在 Gmail、細節在會議裡講完就忘。
