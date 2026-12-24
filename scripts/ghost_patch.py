@@ -15,6 +15,9 @@ import re
 import upload_to_ghost as U
 
 
+SITE = "https://homuchen.com"
+
+
 class PatchError(Exception):
     pass
 
@@ -160,11 +163,31 @@ def replace_inline(root, old_md, new_md):
     target = md_text(old_md)
     n = unique(text_nodes_exact(root, target), f"替換錨點「{old_md.strip()[:30]}」")
     # Ghost 上這段的 inline 格式必須跟 repo 舊版渲染一致，才不會洗掉後台改過的格式
-    strip = lambda ns: [{k: v for k, v in c.items() if k in ("type", "text", "format", "url")} for c in ns]
+    # Ghost 存絕對網址，repo 渲染是相對網址（/posts/...），比對前先去掉網域
+    unurl = lambda v: v.replace(SITE, "", 1) if isinstance(v, str) and v.startswith(SITE + "/") else v
+    strip = lambda ns: [{k: unurl(v) for k, v in c.items() if k in ("type", "text", "format", "url")} for c in ns]
     if strip(n["children"]) != strip(inline_children(old_md)):
         raise PatchError(f"「{old_md.strip()[:30]}」在 Ghost 上的格式跟 repo 不同，不替換")
     n["children"] = copy.deepcopy(inline_children(new_md))
     return None
+
+
+def block_replace(root, old_md, new_md):
+    """把連續幾個頂層區塊整塊換掉（例如一段改成兩段、清單+段落縮成一段）。
+    Ghost 上那幾個區塊的文字必須跟 repo 舊版逐塊一致、且只出現一次。"""
+    old_nodes, new_nodes = render_nodes(old_md), render_nodes(new_md)
+    texts = [norm(ltext(n)) for n in old_nodes]
+    if not texts or not all(texts):
+        raise PatchError(f"整塊替換的舊內容是空的：{old_md.strip()[:40]}")
+    tops = root["children"]
+    k = len(texts)
+    cands = [i for i in range(len(tops) - k + 1)
+             if all(norm(ltext(tops[i + j])) == texts[j] for j in range(k))]
+    i = unique(cands, f"整塊替換「{old_md.strip()[:30]}」")
+    if any(tops[i + j]["type"] in ("html", "markdown", "codeblock") for j in range(k)):
+        raise PatchError(f"整塊替換的範圍裡有卡片，無法安全替換：{old_md.strip()[:30]}")
+    tops[i:i + k] = new_nodes
+    return md_text(old_md), md_text(new_md)
 
 
 def html_card_replace(root, old_frag, new_frag):
@@ -265,6 +288,12 @@ def patch(lexical_json, old_body, new_body, ghost_html=""):
                 replace_inline(root, o, n)
                 replaced.append((md_text(o), md_text(n)))
                 ops.append(f"替換句子：{n.strip()[:60]}")
+        elif tag == "replace" and old_l and new_l and not any(in_code(a, i) for i in range(i1, i2)) \
+                and not any(l.lstrip().startswith("|") for l in old_l + new_l):
+            o_blk = "\n".join(a[i1:i2]).strip("\n")
+            n_blk = "\n".join(b[j1:j2]).strip("\n")
+            replaced.append(block_replace(root, o_blk, n_blk))
+            ops.append(f"整塊替換（{len(old_l)}→{len(new_l)} 行）：{new_l[0].strip()[:50]}")
         else:
             raise PatchError(f"無法處理的改動（{tag} {len(old_l)}→{len(new_l)} 行）：{(new_l or old_l)[0][:50]}")
     return json.dumps({"root": root}, ensure_ascii=False), ops, added, replaced, ctx
