@@ -10,7 +10,7 @@ description: "不用寫程式，用 Claude Code 接 FinMind API 自動抓台股�
 
 **快速總結（TL;DR）**：本文示範如何用 Claude Code 串接 FinMind 的免費台股 API，建立每天自動更新收盤價、用對話記錄持倉的個人系統。整個過程不需要自己寫一行 Python，從零到可用大約 30 分鐘。適合**有在用 Google Sheet 追蹤台股、但遇到 GOOGLEFINANCE 抓不到上櫃股，或想把資料留在自己電腦**的個人投資者。
 
-> 只想找現成的股票分析 skill 直接裝來用？看這篇：[**Claude 股票分析 Skill 推薦：國外最紅的 tradermonty，我把它改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)。
+> 只想找現成的股票 skill 直接裝來用？看這篇：[**Claude 股票 Skill 推薦（tradermonty 台股版）**](/posts/claude-stock-skill-tradermonty-taiwan/)。
 
 我之前寫過一篇 [**Google Sheet 股票損益表**](/posts/google-sheet-stock-income-statement/)，教大家用 `GOOGLEFINANCE` 函數自動帶入股價。那篇到現在都還有不少人在看，顯然大家都有在用 Google Sheet 管自己的投資組合。
 
@@ -59,16 +59,11 @@ description: "不用寫程式，用 Claude Code 接 FinMind API 自動抓台股�
 
 我會選 FinMind 的理由很簡單：**只是要追蹤股價跟記持倉，不交易，免費就夠用**，而且資料源來自證交所，正確性有保障。如果你的需求是寫策略下單，那就要看永豐 Shioaji 或富果。
 
-## FinMind 是什麼？
+## FinMind 在這套系統裡負責什麼？
 
-[FinMind](https://finmindtrade.com/analysis/#/data/api) 是一個台股金融資料 API，有免費方案（每小時 600 次 request），資料包括：
+[FinMind](https://finmindtrade.com/analysis/#/data/api) 是台股的金融資料 API，日 K 股價、三大法人、融資融券這些都抓得到。在這套系統裡，它只負責一件事：**每天把收盤資料送進來**。
 
-- 台股日 K 股價（開高低收、成交量）
-- 三大法人買賣超
-- 融資融券
-- 基本上你想得到的台股資料它都有
-
-免費方案就夠個人使用了。申請帳號後拿到 API token，就可以開始抓資料。
+免費版每小時 600 次 request，要一檔一檔抓，追蹤自己的十幾檔持股綽綽有餘。怎麼申請 token、各方案的額度跟價格差在哪，我另外整理成一篇 [**FinMind API 教學：申請 token、免費額度與方案價格**](/posts/finmind-taiwan-stock-api-guide/)，這邊就不重複了～
 
 > 📌 **2026 年 10 月更正**：這篇原本寫「免費版用 `today` 一次抓全市場」是錯的——不帶股票代號一次抓全市場要 **Backer 以上的付費方案**，免費版要一檔一檔抓（下面的 `one` 指令）。我寫這篇時已經在用付費方案，沒注意到這個差別，抱歉！各方案的額度、價格跟免費版做不到的事，我整理在 [**FinMind 是什麼？台股 API 免費額度、方案價格與 Python 教學**](/posts/finmind-taiwan-stock-api-guide/)。
 
@@ -230,7 +225,7 @@ FinMind 的台股資料源自[**台灣證券交易所**](https://www.twse.com.tw
 * [**FinMind 是什麼？台股 API 免費額度、方案價格與 Python 教學**](/posts/finmind-taiwan-stock-api-guide/)
 * [**用 Claude Code 打造台股 AI Agent：盤前選股、盤中盯盤、訊號發 Telegram**](/posts/claude-code-stock-agent-monitor-alert/)（這篇的升級版）
 * [**AI 選股實測：我讓 AI 回測 140 個台股策略，只有 2 種活下來**](/posts/ai-stock-picking-taiwan-backtest/)（資料抓好之後，可以拿來驗證選股說法）
-* [**Claude 股票分析 Skill 推薦：國外最紅的 tradermonty，我把它改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)（一樣用 FinMind 當資料源）
+* [**Claude 股票 Skill 推薦（tradermonty 台股版）**](/posts/claude-stock-skill-tradermonty-taiwan/)（一樣用 FinMind 當資料源）
 * [**AI 股票分析怎麼做？我用 Claude 研究 300 檔台股的流程與指令**](/posts/ai-stock-analysis-300-taiwan-stocks/)（資料抓好之後，讓 AI 寫成個股研究報告）
 * [**用 Claude Code + Shioaji 打造自動下單機器人：我的台積電期貨網格實戰**](/posts/claude-code-shioaji-auto-trading-bot/)（再升級：自動下單）
 * [**網格交易回測：用台積電 6 年資料實測，99% 的月份有收入，卻輸給買進持有**](/posts/grid-trading-backtest-tsmc/)

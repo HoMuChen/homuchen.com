@@ -35,7 +35,7 @@ description: "我用 Claude Code 把抓股價的腳本，升級成一隻會自�
 
 > 利益揭露 & 免責：本文沒有業配、沒有聯盟連結。文中的回測數字是研究參考，**回測績效不代表未來表現，更不是投資建議**。我自己掏錢、自己踩坑，分享的是工程做法，不是叫你買哪檔。
 
-> 💡 如果你不想從頭做一隻 agent，只想裝現成的股票分析 skill，可以先看這篇：[**Claude 股票分析 Skill 推薦：國外最紅的 tradermonty，我把它改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)。
+> 💡 如果你不想從頭做一隻 agent：只想裝現成的股票 skill，可以看 [**Claude 股票 Skill 推薦（tradermonty 台股版）**](/posts/claude-stock-skill-tradermonty-taiwan/)；想先學怎麼用 Claude 研究一檔股票，可以看 [**AI 股票分析怎麼做？我用 Claude 研究 300 檔台股的流程與指令**](/posts/ai-stock-analysis-300-taiwan-stocks/)。
 
 ## 為什麼要從「抓股價」升級成「自己盯盤」
 
@@ -125,7 +125,7 @@ description: "我用 Claude Code 把抓股價的腳本，升級成一隻會自�
 
 但我得很誠實地說：**這是回測數字，不是我的對帳單，更不是未來保證。** 回測最大的價值不是那個漂亮的年化，而是逼我用一套有紀律的方法去篩掉「聽起來很厲害但其實沒用」的策略。我把它當研究工具，不是印鈔機。
 
-> 📌 2026-11 更新：後來我也試了國外很紅的 Claude 股票分析 skill（tradermonty），把其中的「市場寬度」skill 改成台股版，資料一樣接 FinMind，整理在 [**Claude 股票分析 Skill 推薦：國外最紅的 tradermonty，我把它改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)。
+> 📌 2026-11 更新：後來我也試了國外很紅的 Claude 股票 skill（tradermonty），把其中的「市場寬度」skill 改成台股版，資料一樣接 FinMind，整理在 [**Claude 股票 Skill 推薦（tradermonty 台股版）**](/posts/claude-stock-skill-tradermonty-taiwan/)。
 
 ## 我幾乎沒自己寫 code
 

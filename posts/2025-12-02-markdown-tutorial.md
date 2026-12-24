@@ -1,14 +1,16 @@
 ---
-title: "Markdown 語法教學：Markdown 是什麼？常用語法速查表一次看懂"
+title: "Markdown 是什麼？語法教學＋速查表，10 分鐘學會排版（附範例）"
 date: 2025-12-02
 author: HoMuChen
 category: Web Development
 tags: [Web Development, Web, Markdown]
 image: "https://images.unsplash.com/photo-1583521214690-73421a1829a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8c2VhcmNofDF8fGZpbGVzfGVufDB8fHx8MTc2NDYyNTc1MXww&ixlib=rb-4.1.0&q=80&w=2000"
-description: "Markdown 是什麼？一種用簡單符號就能排版的輕量標記語言，GitHub、Notion、Obsidian、Discord 都支援。這篇整理標題、粗體、列表、連結、圖片、表格、程式碼區塊、任務清單等常用 Markdown 語法，附範例與速查表。"
+description: "Markdown 是什麼？一種用 #、**、- 這些符號就能排版的純文字格式，GitHub、Notion、Obsidian、ChatGPT 都在用。這篇用範例帶你 10 分鐘學會標題、粗體、列表、連結、表格、程式碼區塊等常用語法，附速查表。"
 ---
 
-如果你曾經在 GitHub 上看過漂亮的專案說明文件、在 Notion 裡快速排版筆記、或是用 Obsidian 建立個人知識庫，那你其實已經跟 Markdown 打過照面了。今天這篇文章，就是要帶你徹底搞懂這個簡單卻超強大的標記語言！
+**Markdown 是一種用簡單符號排版的純文字格式**：字的前面加 `#` 就是標題、前後加 `**` 就是粗體、開頭加 `-` 就是列表。存成 `.md` 檔之後，GitHub、Notion、Obsidian 都看得懂，連 ChatGPT、Claude 回你的答案，底下其實也是 Markdown。
+
+如果你曾經在 GitHub 上看過漂亮的專案說明文件、在 Notion 裡快速排版筆記、或是用 Obsidian 建立個人知識庫，那你其實已經跟 Markdown 打過照面了～這篇就從零開始，帶你 10 分鐘學會最常用的語法，最後附一張速查表，忘記的時候回來翻就好！
 
 > 好的工具讓你專注在內容，而不是排版
 

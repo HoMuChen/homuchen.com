@@ -271,6 +271,18 @@ AI 想知道均豪持有多少志聖的股票，查不到，於是它很聰明�
 
 所以如果你是剛開始，**先從 3 檔你本來就熟的公司做起**。你自己熟，才看得出它哪裡在唬爛。
 
+## Claude 股票分析，接下來可以看哪篇？
+
+這篇講的是「研究一檔股票」。用 Claude 做股票相關的事，我前前後後寫了好幾篇，各自解決不同的問題，照你現在卡在哪裡挑就好：
+
+| 你想做的事 | 看這篇 |
+|---|---|
+| 把台股資料抓下來、每天自動更新，用對話記持倉 | [**用 Claude Code 建台股追蹤系統**](/posts/claude-code-finmind-stock-tracking/) |
+| 讓 AI 每天自己選股、盤中盯盤，訊號到就發通知 | [**用 Claude Code 打造台股 AI Agent**](/posts/claude-code-stock-agent-monitor-alert/) |
+| 不想自己寫，直接裝現成的股票 Skill | [**Claude 股票 Skill 推薦（tradermonty 台股版）**](/posts/claude-stock-skill-tradermonty-taiwan/) |
+| 用程式抓台股資料，先搞懂免費額度和價格 | [**FinMind API 教學：免費額度、方案價格**](/posts/finmind-taiwan-stock-api-guide/) |
+| 驗證一個選股說法到底有沒有用 | [**AI 選股實測：回測 140 個台股策略**](/posts/ai-stock-picking-taiwan-backtest/) |
+
 ## 常見問題
 
 ### AI 股票分析準嗎？
@@ -291,7 +303,7 @@ AI 想知道均豪持有多少志聖的股票，查不到，於是它很聰明�
 
 ### 有現成的股票 AI 分析工具可以裝嗎？
 
-有，如果你用 Claude，可以直接裝別人寫好的 Skill。我在[**Claude 股票分析 Skill 推薦**](/posts/claude-stock-skill-tradermonty-taiwan/)裡有實測過國外最紅的一套，也開源了一個台股版。
+有，如果你用 Claude，可以直接裝別人寫好的 Skill。我在[**Claude 股票 Skill 推薦**](/posts/claude-stock-skill-tradermonty-taiwan/)裡有實測過國外最紅的一套，也開源了一個台股版。
 
 ## 結語
 

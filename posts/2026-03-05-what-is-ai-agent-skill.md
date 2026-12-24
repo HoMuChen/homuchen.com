@@ -220,7 +220,7 @@ Claude 的免費版就能用，[**官方說明**](https://support.claude.com/en/
 
 ### 有現成的 Skill 可以直接裝嗎？
 
-有，很多人把自己的 Skill 開源在 GitHub 上。像我就試過一套國外很紅的股票分析 Skill，還把其中一個改成台股版，安裝步驟寫在 [**Claude 股票分析 Skill 推薦：國外最紅的 tradermonty，我把它改成台股版**](/posts/claude-stock-skill-tradermonty-taiwan/)。裝別人的 Skill 之前，記得先打開來看看它寫了什麼，尤其是裡面有附程式的。
+有，很多人把自己的 Skill 開源在 GitHub 上。像我就試過一套國外很紅的股票分析 Skill，還把其中一個改成台股版，安裝步驟寫在 [**Claude 股票 Skill 推薦（tradermonty 台股版）**](/posts/claude-stock-skill-tradermonty-taiwan/)。裝別人的 Skill 之前，記得先打開來看看它寫了什麼，尤其是裡面有附程式的。
 
 ---
 
