@@ -7,8 +7,9 @@ related_post: /posts/claude-code-shopify-admin-api-ecommerce-assistant/
 idea: 誠懇版 Shopify：50 筆商品手動約 8 小時，用 Claude Code 打 API 批次搬完；工程師覺得理所當然的事，可能是別人每天的 8 小時
 topic: claude code
 tags: [合作, Shopify, 電商]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhU2Jy5mep4
+published_at: 2026-12-24T17:09:01+08:00
 ---
 
 50 筆商品，一筆一筆手動上架，大概要 8 小時。
