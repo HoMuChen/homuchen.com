@@ -6,8 +6,9 @@ source_post:
 idea: 誠懇版免費流程健檢：我是工程師，想多懂不同產業、練習溝通和商業面；免費聽你的流程，會後給書面建議，限 5 位
 topic: AI Agent
 tags: [合作, 免費諮詢, 自動化]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhUAVWak1Dq
+published_at: 2026-12-24T09:18:44+08:00
 ---
 
 想找 5 個人，免費聽你聊聊你的工作流程。
