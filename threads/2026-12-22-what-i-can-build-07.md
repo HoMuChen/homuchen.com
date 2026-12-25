@@ -6,8 +6,9 @@ source_post:
 idea: 誠懇版免費小自動化：想從真實需求學產業、找點子、練習把技術講成商業價值；免費幫 3 位做，條件是去識別後寫成案例
 topic: AI Agent
 tags: [合作, 免費, 自動化]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhWovlakz0M
+published_at: 2026-12-25T09:50:07+08:00
 ---
 
 免費幫 3 個人做一個小自動化，認真的。
