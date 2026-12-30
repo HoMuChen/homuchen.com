@@ -6,7 +6,7 @@ source_post: /posts/mcp-tools-skills/
 idea: Skill 用了漸進式揭露，平常只露出一句描述，需要時才展開，所以掛幾十個 skill 也不會塞爆 context
 topic: claude code
 tags: [Agent Skills, Context, 漸進式揭露]
-status: draft
+status: approved
 threads_url:
 ---
 

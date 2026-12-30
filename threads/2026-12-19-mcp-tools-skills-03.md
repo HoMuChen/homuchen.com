@@ -6,7 +6,7 @@ source_post: /posts/mcp-tools-skills/
 idea: Tool / MCP / Skill 不是三個平行的功能而是不同層次：Tool 是一個動作、MCP 是遞送 tool 的標準插座（像 USB）、Skill 是食譜；Skills 不會取代 MCP
 topic: claude code
 tags: [MCP, Agent Skills, Tools]
-status: draft
+status: approved
 threads_url:
 ---
 

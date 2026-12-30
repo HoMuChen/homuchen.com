@@ -6,7 +6,7 @@ source_post: /posts/mcp-tools-skills/
 idea: 幫 agent 接上抓股價的能力後，它抓得到資料卻不會用，只丟回一坨原始數字；缺的不是工具，是教它怎麼做的 skill（廚師沒有食譜）
 topic: AI Agent
 tags: [Agent Skills, AI Agent, 台股]
-status: draft
+status: approved
 threads_url:
 ---
 

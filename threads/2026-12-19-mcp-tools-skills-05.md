@@ -6,7 +6,7 @@ source_post: /posts/mcp-tools-skills/
 idea: 幫 agent 加能力的三步順序：先寫一個 skill → 需要外部資料先找現成 MCP、沒有就叫 AI 寫 script → 把 script 用法寫進 skill 復用
 topic: AI Agent
 tags: [AI Agent, Agent Skills, MCP]
-status: draft
+status: approved
 threads_url:
 ---
 
