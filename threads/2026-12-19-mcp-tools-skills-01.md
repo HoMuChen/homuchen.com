@@ -6,8 +6,9 @@ source_post: /posts/mcp-tools-skills/
 idea: 我天天在跑的股票 agent 完全沒用 MCP，叫 Claude Code 讀 FinMind 文件寫 script 打 API、再寫成 skill 就夠；MCP 不是專業的必需品
 topic: AI Agent
 tags: [MCP, Agent Skills, AI Agent]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhmCaumE6jA
+published_at: 2026-12-31T09:23:14+08:00
 ---
 
 老實講：我那隻天天在跑的股票 agent，一行 MCP 都沒有😂
