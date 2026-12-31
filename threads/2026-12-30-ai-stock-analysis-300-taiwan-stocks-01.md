@@ -6,8 +6,9 @@ source_post: /posts/ai-stock-analysis-300-taiwan-stocks/
 idea: 用 Claude 研究 300 檔台股，最有用的是三條土規則：現查附來源、查不到寫未查到並標推論、寫出推翻條件；282/303 份寫了未查到
 topic: 台股
 tags: [AI 股票分析, Claude, 台股]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/Dhm3iD8kwno
+published_at: 2026-12-31T17:07:22+08:00
 ---
 
 我用 Claude 研究了 300 檔台股，累積 303 份報告。
