@@ -175,7 +175,7 @@ Whisper 轉出來的逐字稿是「一句一句」的，常常斷在奇怪的地
 
 從上傳到摘要出來大約 5 分半（中間還有一些排隊等待），逐字稿 11,096 字，總共不到 0.3 美元。
 
-**最便宜的反而是 Whisper，真正花錢的是後面的 Claude 潤飾。** 如果你只要粗略的逐字稿自己看，到第 5 個設定就夠了，幾乎零成本；如果要拿去給別人看、或讓 AI 再整理成會議記錄，潤飾這一步很值得。
+**最便宜的反而是 Whisper，真正花錢的是後面的 Claude 潤飾。** 如果你只要粗略的逐字稿自己看，到第 5 個設定就夠了，幾乎零成本；如果要拿去給別人看、或讓 AI 再整理成會議記錄，潤飾這一步很值得。逐字稿怎麼整理成決議和待辦，我另外寫了一篇實測和可以直接複製的 prompt：[**會議記錄 AI 實測：2.5 小時錄音整理成決議與待辦，附可直接複製的 prompt**](/posts/ai-meeting-notes/)。
 
 ## 錄音不想上傳雲端？在自己的電腦跑 Whisper
 
@@ -325,6 +325,7 @@ Mac 用 `brew install whisper-cpp` 安裝，再下載約 1.6GB 的 large-v3-turb
 * [**我用 Claude Code 一天做出自己的 AI 助理：LINE、Gmail、會議錄音全收進來**](/posts/claude-code-ai-assistant-one-day/)（這篇的完整系統）
 * [**本地 AI Agent 實測：Ollama + pi 在 24GB MacBook 能取代雲端嗎？**](/posts/local-ai-agent-ollama-pi/)
 * [**MCP / Tools / Skills：AI Agent 的三種能力擴充**](/posts/mcp-tools-skills/)
+* [**會議記錄 AI 實測：2.5 小時錄音整理成決議與待辦，附可直接複製的 prompt**](/posts/ai-meeting-notes/)
 
 ---
 

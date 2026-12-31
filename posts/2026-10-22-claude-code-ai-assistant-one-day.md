@@ -237,7 +237,7 @@ LINE 的 [Messaging API](https://developers.line.biz/en/docs/messaging-api/recei
 
 ### 為什麼不用現成的 AI 會議記錄工具？
 
-如果只需要會議記錄，現成的工具就很夠用了。我要的是**所有來源都在同一個資料庫裡**：會議提到的報價，可以跟信件裡的報價單、LINE 裡的討論對在一起，agent 才能看到完整的來龍去脈。
+如果只需要會議記錄，現成的工具就很夠用了。我要的是**所有來源都在同一個資料庫裡**：會議提到的報價，可以跟信件裡的報價單、LINE 裡的討論對在一起，agent 才能看到完整的來龍去脈。如果你只想要會議記錄，可以參考這篇的做法：[**會議記錄 AI 實測：2.5 小時錄音整理成決議與待辦，附可直接複製的 prompt**](/posts/ai-meeting-notes/)。
 
 ## 結語
 
@@ -258,6 +258,7 @@ LINE 的 [Messaging API](https://developers.line.biz/en/docs/messaging-api/recei
 * [**用 Telegram / LINE 遙控你的 AI Agent、收任務通知**](/posts/ai-agent-channels-telegram-line/)
 * [**我叫 AI Agent 一個早上做出淨資產儀表板**](/posts/claude-code-net-worth-dashboard/)
 * [**MCP Server 教學：幫自己的系統做一個，新人跟 AI 講話就會用**](/posts/mcp-server-tutorial-for-your-own-system/)
+* [**會議記錄 AI 實測：2.5 小時錄音整理成決議與待辦，附可直接複製的 prompt**](/posts/ai-meeting-notes/)
 
 ---
 
