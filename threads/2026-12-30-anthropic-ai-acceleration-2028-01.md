@@ -7,8 +7,9 @@ related_post:
 idea: Anthropic 經濟學團隊 12/10 論文：多數情境下 2028 年底 AI 能力進步速度是過去兩年的兩倍；作者主觀認為 2028 年底過半機率 AI 在多數認知工作遠超頂尖人類
 topic: AI觀察
 tags: [AI觀察, Anthropic, 研究]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhokyxWjCs5
+published_at: 2027-01-01T09:02:06+08:00
 ---
 
 Anthropic 的經濟學團隊 12/10 發了一篇工作論文，問一個很直接的問題：
