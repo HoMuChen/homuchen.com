@@ -7,8 +7,9 @@ related_post:
 idea: Claude Code 2.1.354 換成 Opus/Sonnet 5.6 預設，effort 從 medium 開始、之前存的 effort/auto-compact 會被重設；另外 subagent 同時上限 20→64
 topic: claude code
 tags: [Claude Code, Opus 5.6, effort]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/Dhplln9E6W0
+published_at: 2027-01-01T18:28:16+08:00
 ---
 
 Claude Code 更新到 2.1.354 的人，記得檢查一下 effort。
