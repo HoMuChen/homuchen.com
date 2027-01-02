@@ -7,8 +7,9 @@ related_post: /posts/local-ai-agent-ollama-pi/
 idea: Claude Opus 5.6 / Sonnet 5.6 發布：Opus 同價變強，但 Sonnet 5.6 在 Terminal-Bench 反而略低於 5.5；換模型前用自己的工作出題測
 topic: claude code
 tags: [Claude, Opus 5.6, Sonnet 5.6]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhrMcQDE1LC
+published_at: 2027-01-02T09:27:02+08:00
 ---
 
 Anthropic 12/21 發布了 Claude Opus 5.6 和 Sonnet 5.6。
