@@ -6,6 +6,7 @@
 - 版本：2026-11-20 從 6.0.10 升到 6.78.0（修 CVE-2026-26980 SQL injection）；Node 用 NodeSource apt（22.23.5），升 Ghost 前先確認 Node 版本符合
 - 升級：先備份 `content/` → `sudo npm i -g ghost-cli@latest` → `cd /var/www/ghost && ghost update`；VM 記憶體 2G、沒有 swap，升級時可暫時加 swap
 - Ghost 6.78 起 `{{#get}}` 與 API 的 limit 最多 100，不支援 `limit="all"`
+- 寄信（訂閱的 magic link 等交易信）：2027-01-02 起走 Resend SMTP（`smtp.resend.com:465`，user `resend`，密碼是 fire-auto 那把只能寄信的 Resend key），寄件人 `noreply@mail.homuchen.com`（`config.production.json` 的 `mail.from`，加上 settings 的 `members_support_address`）。原本用 Mailgun（網域 `hammerhub.co`），key 已被停用，大約 2026-05 起訂閱就失敗了。Ghost 的電子報群發只支援 Mailgun，所以目前沒辦法群發電子報；settings 裡的 `mailgun_api_key` 已清空。Admin API token 沒有權限改 settings，要改只能直接動 SQLite，改完再重啟
 - 網址：https://homuchen.com
 - Ghost Admin：https://homuchen.com/ghost/
 
