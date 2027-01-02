@@ -6,8 +6,9 @@ source_post: /posts/local-ai-agent-ollama-pi/
 idea: Qwen4 開源但最小 36GB，24GB Mac 塞不下；24GB 能跑的 gpt-oss:20b 我實測當 agent：查詢勉強可以，守規範的工作 0/3
 topic: AI Agent
 tags: [本地 AI, Ollama, gpt-oss, AI Agent]
-status: approved
-threads_url:
+status: published
+threads_url: https://www.threads.com/@homuchen.build.ai/post/DhsHaBzmTb1
+published_at: 2027-01-02T18:02:18+08:00
 ---
 
 阿里巴巴這個月開源了 Qwen4，Ollama 上就抓得到。
